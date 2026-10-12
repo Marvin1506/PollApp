@@ -1,7 +1,9 @@
 .header-home{
     display: flex;
-    justify-content: center;
     flex-direction: column;
+    max-width: 1440px;
+    margin: 0 auto;
+    box-sizing: border-box;
 
     &__logo-div{
         display: flex;
@@ -11,14 +13,7 @@
         padding-bottom: 92px;
     }
 
-    &__logo{
-        padding-left: 111px;
-        padding-right: 111px;
-    }
-
     &__text-button-img-div{
-        padding-left: 111px;
-        padding-right: 111px;
         display: flex;
     }
 
