@@ -1,0 +1,11 @@
+@mixin mulish($size: 16px, $weight: 400) {
+    font-family: 'Mulish', sans-serif;
+    font-size: $size;
+    font-weight: $weight;
+}
+
+@mixin nerko($size: 48px) {
+    font-family: 'Nerko One', cursive;
+    font-size: $size;
+    font-weight: 400;
+}
