@@ -1,0 +1,14 @@
+@use '../../styles/mixins' as mixins;
+
+.survey-content{
+    display: flex;
+    flex-direction: column;
+    max-width: 1440px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    &__ending-soon-headline{
+        @include mixins.mulish(32px, 500);
+        color: #FFFFFF;
+    }
+}
