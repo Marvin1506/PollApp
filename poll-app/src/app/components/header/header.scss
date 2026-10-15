@@ -1,4 +1,4 @@
-@use '../../../styles/mixins' as mixins;
+@use '../../styles/mixins' as mixins;
 
 .header-home{
     display: flex;
@@ -20,12 +20,15 @@
     }
 
     &__feedback-headline{
+        @include mixins.nerko(100px);
+        line-height: 89px;
         font-size: 100px;
         color: #FFB770;
         margin: 0px;
     }
 
     &__feedback-description{
+        @include mixins.mulish(24px, 600);
         width: 666px;
         height: 90px;
         font-size: 24px;
@@ -43,11 +46,22 @@
         color: #221227;
         font-size: 18px;
         border-radius: 10px;
+        @include mixins.mulish(18px, bold);
     }
 
     &__header-image{
         width: 420px;
         height: 420px;
         margin-left: 40px;
+    }
+
+    &__surveys-div{
+        display: flex;
+        justify-content: center;
+    }
+
+    &__surveys-headline{
+        @include mixins.nerko(72px);
+        color: #FFB770;
     }
 }
