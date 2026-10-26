@@ -2,9 +2,21 @@
     <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
 
     <div class="survey-content__ending-surveys-div">
-        <div class="survey-content__surveys"></div>
-        <div class="survey-content__surveys"></div>
-        <div class="survey-content__surveys"></div>
+        <div class="survey-content__surveys">
+            <h3 class="survey-content__category-headline" id="survey-category-1">Team activities</h3>
+            <h1 class="survey-content__event-headline" id="survey-title-1"> Let's Plan the Next Team Event Together</h1>
+            <div class="survey-content__deadline-batch" id="survey-deadline-1">Ends in 1 day</div>
+        </div>
+        <div class="survey-content__surveys">
+            <h3 class="survey-content__category-headline" id="survey-category-2"></h3>
+            <h1 class="survey-content__event-headline" id="survey-title-2"></h1>
+            <div class="survey-content__deadline-batch" id="survey-deadline-2"></div>
+        </div>
+        <div class="survey-content__surveys">
+            <h3  class="survey-content__category-headline"id="survey-category-3"></h3>
+            <h1 class="survey-content__event-headline" id="survey-title-3"></h1>
+            <div class="survey-content__deadline-batch" id="survey-deadline-3"></div>
+        </div>
     </div>
 
     <div class="survey-content__button-dropdown-div">
@@ -15,9 +27,11 @@
         <div class="survey-content__dropdown">
             <div>
                 <span class="survey-content__dropdown-label">Sort by categories</span>
-                <img>
+                <svg class="survey-content__dropdown-icon" width="15" height="8" viewBox="0 0 15 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.5843 7.61702L0.261628 1.44681C0.174419 1.3617 0.109012 1.2695 0.065407 1.17021C0.0218023 1.07092 0 0.964539 0 0.851064C0 0.624114 0.0799419 0.425532 0.239826 0.255319C0.399709 0.0851064 0.610465 0 0.872093 0H14.1279C14.3895 0 14.6003 0.0851064 14.7602 0.255319C14.9201 0.425532 15 0.624114 15 0.851064C15 0.907802 14.9128 1.10638 14.7384 1.44681L8.4157 7.61702C8.27035 7.75887 8.125 7.85816 7.97965 7.91489C7.8343 7.97163 7.67442 8 7.5 8C7.32558 8 7.1657 7.97163 7.02035 7.91489C6.875 7.85816 6.72965 7.75887 6.5843 7.61702Z" fill="white"/>
+                </svg>
             </div>
-            <ul>
+            <ul class="survey-content__dropdown-list display-none">
                 <li>All surveys</li>
                 <li>Team Activities</li>
                 <li>Health & Wellness</li>
@@ -26,6 +40,16 @@
                 <li>Lifestyle & Preferences</li>
                 <li>Technology & Innovation</li>
             </ul>
+        </div>
+    </div>
+
+    <div class="survey-content__survey-list-container">
+        <div class="survey-content__survey-list">
+            <h3 class="survey-content__category-headline-list">Team Activities</h3>
+            <h2 class="survey-content__event-headline-list">Let's Plan the Next Team Event Together</h2>
+            <div class="survey-content__deadline-batch-flexbox">
+                <div class="survey-content__deadline-batch-list">Ends in 1 day</div>
+            </div>
         </div>
     </div>
 </main>

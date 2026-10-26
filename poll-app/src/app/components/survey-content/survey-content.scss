@@ -12,6 +12,37 @@
         color: #FFFFFF;
     }
 
+    &__category-headline{
+        margin-top: 0px;
+        width: 233px;
+        height: 18px;
+        @include mixins.mulish(16px, 600);
+        color: #35273A;
+    }
+
+    &__event-headline{
+        margin-top: 8px;
+        width: 220px;
+        height: 99px;
+        @include mixins.mulish(26px, 700);
+        color: #35273A;
+    }
+
+    &__deadline-batch{
+        @include mixins.mulish(16px, 500);
+        width: 102px;
+        height: 24px;
+        gap: 10px;
+        border-top-right-radius: 14px;
+        padding-top: 3px;
+        padding-right: 6px;
+        padding-bottom: 3px;
+        padding-left: 6px;
+        background-color: #FFCFA1;
+        color: #221227;
+        margin-top: 61px;
+    }
+
     &__ending-surveys-div{
         display: flex;
         justify-content: space-between;
@@ -21,8 +52,17 @@
         height: 310px;
         width: 321px;
         background-color: #FAF5FE;
-        padding: 40px 18px 40px 18px;
+        padding: 40px 18px 0px 18px;
         border-radius: 0 80px 0 0;
+
+        &:hover{
+            cursor: pointer;
+            background-color: #F4E9FB;
+        }
+
+        &:hover .survey-content__deadline-batch{
+            background-color: #FFB770;
+        }
     }
 
     &__active-survey-button{
@@ -66,4 +106,61 @@
         @include mixins.mulish(18px, 700);
         color: #FFFFFF;
     }
+
+    &__dropdown-icon{
+        margin-left: 9px;
+    }
+
+    &__survey-list{
+        width: 513px;
+        height: 130px;
+        gap: 24px;
+        margin-top: 40px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 50px;
+        border-bottom-right-radius: 5px;
+        border-bottom-left-radius: 5px;
+        padding-top: 12px;
+        padding-right: 20px;
+        padding-bottom: 12px;
+        padding-left: 20px;
+        background-color: #D9D9D914;
+    }
+
+    &__category-headline-list{
+        @include mixins.mulish(16px, 500);
+        color: #FFCFA1;
+        margin-bottom: 8px;
+        margin-top: 12px;
+    }
+
+    &__event-headline-list{
+        @include mixins.mulish(24px, 700);
+        color: #FFFFFF;
+        margin-bottom: 24px;
+        margin-top: 0px;
+    }
+
+    &__deadline-batch-flexbox{
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__deadline-batch-list{
+        @include mixins.mulish(16px, 400);
+        color: #221227;
+        background-color: #FFCFA1;
+        width: 102px;
+        height: 24px;
+        gap: 10px;
+        border-top-right-radius: 14px;
+        padding-top: 3px;
+        padding-right: 6px;
+        padding-bottom: 3px;
+        padding-left: 6px;
+    }
+}
+
+.display-none{
+    display: none;
 }
