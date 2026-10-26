@@ -24,4 +24,46 @@
         padding: 40px 18px 40px 18px;
         border-radius: 0 80px 0 0;
     }
+
+    &__active-survey-button{
+        @include mixins.mulish(16px, 400);
+        color: #35273A;
+        width: 119px;
+        height: 25px;
+        border-radius: 20px;
+        padding-top: 2px;
+        padding-right: 10px;
+        padding-bottom: 2px;
+        padding-left: 10px;
+        gap: 10px;
+        background-color: #FFB770;
+        border: none;
+        margin-right: 24px;
+    }
+
+    &__past-survey-button{
+        @include mixins.mulish(16px, 400);
+        color: #35273A;
+        width: 119px;
+        height: 25px;
+        border-radius: 20px;
+        padding-top: 2px;
+        padding-right: 10px;
+        padding-bottom: 2px;
+        padding-left: 10px;
+        gap: 10px;
+        background-color: #FEE9D4;
+        border: none;
+    }
+
+    &__button-dropdown-div{
+        margin-top: 40px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    &__dropdown-label{
+        @include mixins.mulish(18px, 700);
+        color: #FFFFFF;
+    }
 }
