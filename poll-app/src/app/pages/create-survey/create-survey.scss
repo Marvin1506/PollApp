@@ -109,6 +109,7 @@ body{
     }
 
     &__name-input{
+        @include mixins.mulish(16px, 400);
         width: 429px;
         height: 37px;
         border-top-left-radius: 5px;
