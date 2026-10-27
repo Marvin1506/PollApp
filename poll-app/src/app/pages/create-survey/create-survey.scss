@@ -94,4 +94,45 @@ body{
         padding-left: 32px;
         background-color: #8E709929;
     }
+
+    &__survey-name-headline{
+        @include mixins.mulish(18px, 700);
+        color: #FEFDFF;
+        margin-bottom: 0px;
+        margin-top: 0px;
+    }
+
+    &__name-input-flexbox{
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    &__name-input{
+        width: 429px;
+        height: 37px;
+        border-top-left-radius: 5px;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 5px;
+        border-bottom-left-radius: 5px;
+        padding-top: 7px;
+        padding-right: 13px;
+        padding-bottom: 7px;
+        padding-left: 13px;
+        gap: 10px;
+        border: none;
+        margin-top: 4px;
+    }
+
+    &__delete-name-icon{
+        margin-left: 8px;
+        color: #FFFFFF;
+
+        &:hover{
+            background-color: #FFB77099;
+            border-radius: 3px;
+            cursor: pointer;
+            color: #35273A;
+        }
+    }
 }
