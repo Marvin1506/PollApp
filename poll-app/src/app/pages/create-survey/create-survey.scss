@@ -139,6 +139,7 @@ body{
         justify-content: space-between;
         align-items: center;
         max-width: 493px;
+        margin-top: 8px;
     }
 
     &__enddate-headline{
@@ -198,7 +199,7 @@ body{
     &__description-input{
         @include mixins.mulish(16px, 400);
         @include mixins.inputSurvey;
-        height: 130px;
+        height: 128px;
         width: 418px;
     }
 
