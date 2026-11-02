@@ -21,4 +21,11 @@
     padding-left: 13px;
     gap: 10px;
     border: none;
+    cursor: pointer;
+
+    &:focus{
+        outline: none;
+        background-color: #FEE9D4;
+
+    }
 }

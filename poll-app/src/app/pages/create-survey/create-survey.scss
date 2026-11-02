@@ -3,7 +3,8 @@
 body{
     background-color: #FEFDFF;
 }
-.survey-content{
+
+.create-survey{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -142,6 +143,8 @@ body{
 
     &__enddate-headline{
         @include mixins.mulish(18px, 700);
+        margin-bottom: 4px;
+        margin-top: 0px;
         color: #FEFDFF;
     }
 
@@ -150,19 +153,19 @@ body{
         color: #FEFDFF;
     }
 
-    &__category-arrow-flexbox {
-    display: flex;
-    align-items: center;
-    padding-left: 8px;
-    padding-right: 8px;
-    height: 32px;
+    &__category-arrow-flexbox{
+        display: flex;
+        align-items: center;
+        padding-left: 8px;
+        padding-right: 8px;
+        height: 32px;
 
-        &:hover {
+        &:hover{
             cursor: pointer;
             border-radius: 10px;
             background-color: #D9D9D91F;
 
-            .survey-content__category-arrow {
+            .create-survey__category-arrow{
                 color: #FFB770;
             }
         }
@@ -188,18 +191,22 @@ body{
     &__description-headline{
         @include mixins.mulish(18px, 700);
         margin-top: 0px;
-        margin-bottom: 0px;
+        margin-bottom: 4px;
         color: #FEFDFF;
     }
 
     &__description-input{
         @include mixins.mulish(16px, 400);
         @include mixins.inputSurvey;
-        height: 144px;
+        height: 130px;
         width: 418px;
     }
 
     &__description-delete-icon-flexbox{
         display: flex;
     }
+}
+
+.display-none{
+    display: none;
 }
