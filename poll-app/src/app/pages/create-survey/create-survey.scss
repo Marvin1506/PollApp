@@ -178,8 +178,10 @@ body{
         flex-direction: column;
         justify-content: space-between;
         position: absolute;
+        top: 20px;
+        left: 0px;
         background-color: #FFFFFF;
-        width: 206px;
+        width: 190px;
         height: 222px;
         padding-top: 8px;
         padding-right: 4px;
@@ -190,7 +192,7 @@ body{
     }
 
     &__list-element{
-        @include mixins.mulish(16px, 400);
+        @include mixins.mulish(15px, 400);
         color: #35273A;
         list-style: none;
         margin-left: 4px;
@@ -238,6 +240,160 @@ body{
 
     &__description-delete-icon-flexbox{
         display: flex;
+    }
+
+    &__question-icon-container{
+        margin-top: 64px;
+        display: flex;
+        justify-content: space-between;
+        width: 455px;
+        margin-bottom: 12px;
+    }
+
+    &__question-headline{
+        @include mixins.mulish(18px, 700);
+        margin-bottom: 4px;
+        margin-top: 0px;
+        color: #FEFDFF;
+    }
+
+    &__question-input{
+        @include mixins.mulish(16px, 400);
+        @include mixins.inputSurvey;
+        width: 429px;
+        height: 37px;
+    }
+
+    &__answers-checkbox-container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 455px;
+        margin-top: 24px;
+    }
+
+    &__answers-headline{
+        @include mixins.mulish(18px, 700);
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #FEFDFF;
+    }
+
+    &__checkbox-container{
+        display: flex;
+        align-items: center;
+    }
+
+    &__allow-multiple-answers-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    margin-top: 0;
+    margin-bottom: 0;
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #FEFDFF;
+    border-radius: 3px;
+    background-color: transparent;
+    cursor: pointer;
+    z-index: 2;
+
+        &:hover {
+            background-color: #FFB770;
+        }
+
+        &:checked {
+            background-color: #FFB770;
+            border-color: #FFB770;
+        }
+
+        &:checked .create-survey__checkbox-icon {
+            display: block;
+        }
+    }
+
+    &__checkbox-check-container{
+        position: relative;
+        z-index: 2;
+
+        &:has(.create-survey__allow-multiple-answers-checkbox:checked) {
+            .create-survey__checkbox-icon {
+                display: block;
+            }
+        }
+    }
+
+    &__checkbox-icon{
+        position: absolute;
+        display: none;
+        top: 2px;
+        left: 5px;
+        z-index: 1;
+        cursor: pointer;
+        pointer-events: none;
+    }
+
+    &__allow-multiple-answers-label{
+        @include mixins.mulish(14px, 400);
+        margin-top: 0px;
+        margin-left: 4px;
+        color: #FEFDFF;
+    }
+
+    &__question-element-div{
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        margin-top: 16px;
+        width: 455px;
+    }
+
+    &__question-element-flexbox{
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    &__question-element-headline{
+        @include mixins.mulish(18px, 700);
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #FEFDFF;
+        margin-right: 4px;
+    }
+
+    &__question-element-headline-2{
+        @include mixins.mulish(18px, 700);
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #FEFDFF;
+        margin-right: 6px;
+    }
+
+    &__question-element-input{
+        @include mixins.mulish(16px, 400);
+        @include mixins.inputSurvey;
+        width: 380px;
+        height: 37px;
+    }
+
+    &__add-answer-headline{
+        @include mixins.mulish(18px, 700);
+        display: flex;
+        align-items: center;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #FEFDFF;
+        position: relative;
+    }
+
+    &__add-answer-icon{
+        margin-top: 4px;
+        margin-left: 4px;
+    }
+
+    &__add-answer-underline{
+        position: absolute;
+        top: 25px;
     }
 }
 
