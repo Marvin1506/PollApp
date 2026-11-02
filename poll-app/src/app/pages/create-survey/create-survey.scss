@@ -95,6 +95,11 @@ body{
         background-color: #8E709929;
     }
 
+    &__survey-head-container{
+        display: flex;
+        justify-content: space-between;
+    }
+
     &__survey-name-headline{
         @include mixins.mulish(18px, 700);
         color: #FEFDFF;
@@ -110,18 +115,9 @@ body{
 
     &__name-input{
         @include mixins.mulish(16px, 400);
+        @include mixins.inputSurvey;
         width: 429px;
         height: 37px;
-        border-top-left-radius: 5px;
-        border-top-right-radius: 20px;
-        border-bottom-right-radius: 5px;
-        border-bottom-left-radius: 5px;
-        padding-top: 7px;
-        padding-right: 13px;
-        padding-bottom: 7px;
-        padding-left: 13px;
-        gap: 10px;
-        border: none;
         margin-top: 4px;
     }
 
@@ -135,5 +131,75 @@ body{
             cursor: pointer;
             color: #35273A;
         }
+    }
+
+    &__enddate-category-flexbox{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 493px;
+    }
+
+    &__enddate-headline{
+        @include mixins.mulish(18px, 700);
+        color: #FEFDFF;
+    }
+
+    &__category-headline{
+        @include mixins.mulish(18px, 700);
+        color: #FEFDFF;
+    }
+
+    &__category-arrow-flexbox {
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+    height: 32px;
+
+        &:hover {
+            cursor: pointer;
+            border-radius: 10px;
+            background-color: #D9D9D91F;
+
+            .survey-content__category-arrow {
+                color: #FFB770;
+            }
+        }
+    }
+
+    &__category-arrow{
+        margin-left: 24px;
+        color: #FFFFFF;
+    }
+
+    &__enddate-input-flexbox{
+        display: flex;
+        align-items: center;
+    }
+
+    &__enddate-input{
+        @include mixins.mulish(16px, 400);
+        @include mixins.inputSurvey;
+        width: 200px;
+        height: 37px;
+    }
+
+    &__description-headline{
+        @include mixins.mulish(18px, 700);
+        margin-top: 0px;
+        margin-bottom: 0px;
+        color: #FEFDFF;
+    }
+
+    &__description-input{
+        @include mixins.mulish(16px, 400);
+        @include mixins.inputSurvey;
+        height: 144px;
+        width: 418px;
+    }
+
+    &__description-delete-icon-flexbox{
+        display: flex;
     }
 }

@@ -9,3 +9,16 @@
     font-size: $size;
     font-weight: 400;
 }
+
+@mixin inputSurvey{
+    border-top-left-radius: 5px;
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    padding-top: 7px;
+    padding-right: 13px;
+    padding-bottom: 7px;
+    padding-left: 13px;
+    gap: 10px;
+    border: none;
+}
