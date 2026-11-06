@@ -1,0 +1,59 @@
+@use '../../styles/mixins' as mixins;
+
+.survey-view{
+    display: flex;
+    flex-direction: column;
+    max-width: 1440px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    &__header{
+        display: flex;
+        justify-content: space-between;
+        padding-top: 39px;
+    }
+
+    &__new-survey-button{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        @include mixins.mulish(18px, 700);
+        width: 169px;
+        height: 48px;
+        border-radius: 10px;
+        padding-top: 12px;
+        padding-right: 16px;
+        padding-bottom: 12px;
+        padding-left: 16px;
+        gap: 10px;
+        background-color: #FFCFA1;
+        color: #221227;
+        border: none;
+        cursor: pointer;
+        transition: width 0.3s ease-in-out;
+
+        &:hover{
+            background-color: #FFB770;
+            width: 189px;
+
+            .survey-view__new-survey-button-icon{
+                animation: showIcon 0s 0.3s forwards;
+            }
+        }
+    }
+
+    &__new-survey-button-icon{
+        display: none;
+    }
+    
+}
+
+@keyframes showIcon {
+    0% {
+        display: none;
+    }
+
+    100% {
+        display: block;
+    }
+}
