@@ -13,12 +13,16 @@
         padding-top: 39px;
     }
 
+    &__header-icon{
+        cursor: pointer;
+    }
+
     &__new-survey-button{
         display: flex;
         justify-content: center;
         align-items: center;
         @include mixins.mulish(18px, 700);
-        width: 169px;
+        width: 157px;
         height: 48px;
         border-radius: 10px;
         padding-top: 12px;
@@ -30,30 +34,147 @@
         color: #221227;
         border: none;
         cursor: pointer;
-        transition: width 0.3s ease-in-out;
+        transition: width 0.2s ease-in-out;
+        position: relative;
 
         &:hover{
             background-color: #FFB770;
-            width: 189px;
+            width: 175px;
+            justify-content: flex-start;
 
             .survey-view__new-survey-button-icon{
-                animation: showIcon 0s 0.3s forwards;
+                transition: 0.3s ease-in-out;
+                opacity: 1;
             }
         }
     }
 
     &__new-survey-button-icon{
-        display: none;
+        position: absolute;
+        right: 13px;
+        bottom: 12.8px;
+        opacity: 0;
+    }
+
+    &__survey-container{
+        width: 702px;
+        height: 855px;
+        gap: 8px;
+        border-top-right-radius: 160px;
+        padding: 40px;
+        background-color: #8E70991A;
+        margin-top: 40px;
+    }
+
+    &__batch-flexbox{
+        @include mixins.mulish(18px, 600);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 94px;
+        height: 26px;
+        padding-top: 3px;
+        padding-right: 12px;
+        padding-bottom: 3px;
+        padding-left: 8px;
+        gap: 10px;
+        border-top-right-radius: 14px;
+        background-color: #FFB770;
+        color: #221227;
+    }
+
+    &__enddate-category-flexbox{
+        display: flex;
+        justify-content: space-between;
+        padding-top: 8px;
+    }
+
+    &__enddate-span{
+        @include mixins.mulish(14px, 500);
+        color: #35273A;
+    }
+
+    &__category-span{
+        @include mixins.mulish(14px, 500);
+        color: #35273A;
     }
     
-}
-
-@keyframes showIcon {
-    0% {
-        display: none;
+    &__survey-headline{
+        padding-top: 8px;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        line-height: 50px;
+        letter-spacing: 0%;
+        @include mixins.nerko(56px);
+        color: #EE9236;
     }
 
-    100% {
-        display: block;
+    &__description{
+        @include mixins.mulish(16px, 500);
+        line-height: 100%;
+        letter-spacing: 0%;
+        padding-top: 8px;
+        margin-top: 0px;
+        margin-bottom: 0px;
     }
+
+    &__question-container{
+        padding-top: 40px;
+        display: flex;
+    }
+
+    &__first-question-headline{
+        @include mixins.mulish(18px, 700);
+        color: #35273A;
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    &__multiple-answer-info-div{
+        @include mixins.mulish(14px, 400);
+        color: #35273A;
+        margin-top: 3px;
+        margin-bottom: 0px;
+    }
+
+    &__answer-container{
+        padding-top: 24px;
+    }
+
+    &__answer-div{
+        display: flex;
+        align-items: center;
+        padding-bottom: 9px;
+    }
+
+    &__answer-checkbox{
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        width: 15px;
+        height: 15px;
+        border-radius: 3px;
+        border-width: 1.5px;
+        border: 1.5px solid #35273A;
+        margin-bottom: 0px;
+        margin-top: 0px;
+        margin-right: 19px;
+
+        &:hover{
+            cursor: pointer;
+        }
+    }
+
+    &__answer-option-headline{
+        @include mixins.mulish(16px, 700);
+        margin-top: 0px;
+        margin-bottom: 0px;
+        margin-right: 4px;
+    }
+
+    &__answer-date{
+        @include mixins.mulish(16px, 400);
+    }
+
+
 }
