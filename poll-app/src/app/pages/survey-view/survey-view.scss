@@ -56,6 +56,10 @@
         opacity: 0;
     }
 
+    &__survey-result-div{
+        display: flex;
+    }
+
     &__survey-container{
         width: 702px;
         height: 855px;
@@ -131,7 +135,7 @@
     &__third-fourth-question-div{
         display: flex;
         justify-content: space-between;
-        
+
     }
 
     &__question{
@@ -191,5 +195,15 @@
         @include mixins.mulish(16px, 400);
     }
 
-
+    &__result-container{
+        width: 315px;
+        max-width: 315px;
+        margin-left: 42px;
+        margin-top: 94px;
+    }
+    
+    &__result-headline{
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
 }
