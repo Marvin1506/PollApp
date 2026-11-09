@@ -135,7 +135,7 @@
     &__third-fourth-question-div{
         display: flex;
         justify-content: space-between;
-
+        margin-bottom: 24px;
     }
 
     &__question{
@@ -203,7 +203,83 @@
     }
     
     &__result-headline{
+        @include mixins.nerko(32px);
+        color: #221227;
         margin-top: 0px;
         margin-bottom: 0px;
+    }
+
+    &__result-question-headline{
+        @include mixins.mulish(18px, 700);
+        color: #35273A;
+    }
+
+    &__result-headline-highlight{
+        color: #FFB770;
+    }
+
+    &__progress-percentage-div{
+        display: flex;
+        align-items: center;
+        margin-bottom: 16.33px;
+    }
+
+    &__result-letter-headline{
+        @include mixins.mulish(14px, 700);
+        color: #35273A;
+        margin-right: 10px;
+        margin-bottom: 0px;
+        margin-top: 0px;
+    }
+
+    &__progress-bar{
+        position: relative;
+        background-color: #EDEDED;
+        width: 255px;
+        height: 14px;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    &__progress-bar-yellow{
+        position: absolute;
+        background-color: #FFB770;
+        width: 97px;
+        height: 14px;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    &__percentage{
+        @include mixins.mulish(14px, 700);
+        color: #D79451;
+        margin-left: 6px;
+    }
+
+    &__complete-survey-button-div{
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__complete-survey-button{
+        @include mixins.mulish(16px, 700);
+        color: #35273A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 159px;
+        height: 37px;
+        gap: 10px;
+        border-radius: 10px;
+        padding-top: 8px;
+        padding-right: 12px;
+        padding-bottom: 8px;
+        padding-left: 12px;
+        border: none;
+        background-color: #FFB7704D;
+
+        &:hover{
+            background-color: #FFCFA1;
+        }
     }
 }
