@@ -24,4 +24,21 @@ export class CreateSurvey {
   get questions(): FormArray {
     return this.surveyForm.get("questions") as FormArray;
   }
+
+  // Erstellt eine neue Frage mit zwei Antwortmöglichkeiten
+  createQuestion(): FormGroup {
+    return this.fb.group({
+      questionText: [""],
+      allowMultipleAnswers: [false],
+      answers: this.fb.array([
+        this.fb.control(""),
+        this.fb.control(""),
+      ])
+    });
+  }
+
+  // Fügt eine neue Frage hinzu
+  addQuestion(): void {
+    this.questions.push(this.createQuestion());
+  }
 }
