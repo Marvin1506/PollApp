@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -9,4 +9,19 @@ import { ReactiveFormsModule } from '@angular/forms';
 })
 export class CreateSurvey {
 
+  surveyForm: FormGroup;
+
+  constructor(private fb: FormBuilder){
+    this.surveyForm = this.fb.group({
+      name: [""],
+      endDate: [""],
+      category: [""],
+      description:[""],
+      questions: this.fb.array([]),
+    });
+  }
+
+  get questions(): FormArray {
+    return this.surveyForm.get("questions") as FormArray;
+  }
 }
