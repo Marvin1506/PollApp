@@ -52,4 +52,19 @@ export class CreateSurvey {
       ])
     });
   }
+
+  // Gibt uns das Antworten-FormArray einer bestimmten Frage zurück, questionIndex sagt uns, auf welche Frage wir zugreifen möchten.
+  getAnswers(questionIndex: number): FormArray {
+    const question = this.questions.at(questionIndex) as FormGroup;
+    const answers = question.get("answers") as FormArray;
+    return answers;
+  }
+
+  // Fügt einer bestimmten Frage eine weitere Antwort hinzu.
+  addAnswer(questionIndex: number): void {
+    const answersArray = this.getAnswers(questionIndex);
+    const newAnswer = this.fb.control("");
+    answersArray.push(newAnswer);
+
+  }
 }
