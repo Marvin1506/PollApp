@@ -1,16 +1,25 @@
 import { Component } from '@angular/core';
+// FormGroup: Fasst mehrere Formularfelder zusammen.
+// FormArray: Erstellt eine dynamische Liste von Formularfeldern.
+// FormBuilder: Hilft uns dabei, FormGroups und FormArrays zu erstellen.
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
+  // ReactiveFormsModule benötigen wir später, um unser HTML mit dem Formular zu verbinden.
   imports: [ReactiveFormsModule],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
 })
+
 export class CreateSurvey {
 
+  // Hier speichern wir unser gesamtes Umfrageformular.
+  // FormGroup fasst alle Formularfelder zusammen.
   surveyForm: FormGroup;
 
+  // FormBuilder ist eine Angular-Hilfsklasse, mit der wir unser Formular erstellen.
+  // Wir erstellen unser Hauptformular (surveyForm).
   constructor(private fb: FormBuilder){
     this.surveyForm = this.fb.group({
       name: [""],
@@ -21,11 +30,18 @@ export class CreateSurvey {
     });
   }
 
+   // GETTER: Zugriff auf unser questions-FormArray. Helfer Funktion leichterer Zugriff auf question Array.
   get questions(): FormArray {
     return this.surveyForm.get("questions") as FormArray;
   }
 
+  // Fügt eine neue Frage hinzu wenn der Benutzer auf "Weitere Frage hinzufügen" klickt.
+  addQuestion(): void {
+    this.questions.push(this.createQuestion());
+  }
+
   // Erstellt eine neue Frage mit zwei Antwortmöglichkeiten
+  // Jede Frage bekommt ihre eigene FormGroup, dadurch können wir mehrere Fragen unabhängig voneinander verwalten.
   createQuestion(): FormGroup {
     return this.fb.group({
       questionText: [""],
@@ -35,10 +51,5 @@ export class CreateSurvey {
         this.fb.control(""),
       ])
     });
-  }
-
-  // Fügt eine neue Frage hinzu
-  addQuestion(): void {
-    this.questions.push(this.createQuestion());
   }
 }
