@@ -378,6 +378,13 @@ body{
         height: 37px;
     }
 
+    &__add-answer-flexbox{
+        display: flex;
+        align-items: center;
+        margin-left: 24px;
+        margin-top: 16px;
+    }
+
     &__add-answer-headline{
         @include mixins.mulish(18px, 700);
         display: flex;
@@ -385,12 +392,12 @@ body{
         margin-top: 0px;
         margin-bottom: 0px;
         color: #FEFDFF;
-        position: relative;
         cursor: pointer;
+        position: relative;
     }
 
     &__add-answer-icon{
-        margin-top: 4px;
+        margin-top: 2px;
         margin-left: 4px;
     }
 
