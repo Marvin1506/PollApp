@@ -416,7 +416,15 @@ body{
     }
 
     &__question-flexbox-container{
-        flex: 1 1 calc(50% - 12px);
+        flex: 1 1;
+    }
+
+    &__question-flexbox-container:nth-child(2) {
+        padding-left: 72px;
+    }
+
+    &__question-flexbox-container:nth-child(4) {
+        padding-left: 72px;
     }
 
     &__next-question-button-flexbox{
