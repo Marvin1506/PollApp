@@ -28,6 +28,7 @@ export class CreateSurvey {
       description:[""],
       questions: this.fb.array([]),
     });
+    this.addQuestion();
   }
 
    // GETTER: Zugriff auf unser questions-FormArray. Helfer Funktion leichterer Zugriff auf question Array.
@@ -35,9 +36,16 @@ export class CreateSurvey {
     return this.surveyForm.get("questions") as FormArray;
   }
 
+  maxQuestions: number = 4;
   // Fügt eine neue Frage hinzu wenn der Benutzer auf "Weitere Frage hinzufügen" klickt.
   addQuestion(): void {
-    this.questions.push(this.createQuestion());
+    const currentQuestionCount = this.questions.length;
+    if (currentQuestionCount >= this.maxQuestions) {
+      return;
+    }
+
+    const newQuestion = this.createQuestion();
+    this.questions.push(newQuestion);
   }
 
   // Erstellt eine neue Frage mit zwei Antwortmöglichkeiten
@@ -60,11 +68,16 @@ export class CreateSurvey {
     return answers;
   }
 
+  maxAnswers: number = 4;
   // Fügt einer bestimmten Frage eine weitere Antwort hinzu.
   addAnswer(questionIndex: number): void {
-    const answersArray = this.getAnswers(questionIndex);
-    const newAnswer = this.fb.control("");
-    answersArray.push(newAnswer);
-
+  const answersArray = this.getAnswers(questionIndex);
+  const currentAnswersCount = answersArray.length;
+  if (currentAnswersCount >= this.maxAnswers) {
+    return;
   }
+  const newAnswer = this.fb.control("");
+  answersArray.push(newAnswer);
+
+}
 }

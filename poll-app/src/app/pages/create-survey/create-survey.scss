@@ -15,7 +15,8 @@ body{
 
     &__survey-container{
         width: 1166px;
-        height: 844px;
+        height: auto;
+        min-height: 844px;
         gap: 48px;
         border-top-left-radius: 5px;
         border-top-right-radius: 100px;
@@ -85,7 +86,8 @@ body{
 
     &__survey-template{
         width: 1052px;
-        height: 549px;
+        min-height: 549px;
+        height: auto;
         gap: 64px;
         border-top-left-radius: 5px;
         border-top-right-radius: 80px;
@@ -399,6 +401,7 @@ body{
     &__add-answer-icon{
         margin-top: 2px;
         margin-left: 4px;
+        cursor: pointer;
     }
 
     &__add-answer-underline{
@@ -408,7 +411,12 @@ body{
 
     &__questions-wrapper{
         display: flex;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    &__question-flexbox-container{
+        flex: 1 1 calc(50% - 12px);
     }
 
     &__next-question-button-flexbox{
