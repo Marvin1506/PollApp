@@ -3,10 +3,11 @@ import { Component } from '@angular/core';
 // FormArray: Erstellt eine dynamische Liste von Formularfeldern.
 // FormBuilder: Hilft uns dabei, FormGroups und FormArrays zu erstellen.
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 @Component({
   // ReactiveFormsModule benötigen wir später, um unser HTML mit dem Formular zu verbinden.
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
@@ -36,7 +37,7 @@ export class CreateSurvey {
     return this.surveyForm.get("questions") as FormArray;
   }
 
-  maxQuestions: number = 4;
+  maxQuestions: number = 6;
   // Fügt eine neue Frage hinzu wenn der Benutzer auf "Weitere Frage hinzufügen" klickt.
   addQuestion(): void {
     const currentQuestionCount = this.questions.length;
@@ -68,7 +69,7 @@ export class CreateSurvey {
     return answers;
   }
 
-  maxAnswers: number = 4;
+  maxAnswers: number = 6;
   // Fügt einer bestimmten Frage eine weitere Antwort hinzu.
   addAnswer(questionIndex: number): void {
   const answersArray = this.getAnswers(questionIndex);
