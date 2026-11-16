@@ -69,16 +69,24 @@ export class CreateSurvey {
     return answers;
   }
 
-  maxAnswers: number = 6;
   // Fügt einer bestimmten Frage eine weitere Antwort hinzu.
+  maxAnswers: number = 6;
   addAnswer(questionIndex: number): void {
-  const answersArray = this.getAnswers(questionIndex);
-  const currentAnswersCount = answersArray.length;
-  if (currentAnswersCount >= this.maxAnswers) {
-    return;
+    const answersArray = this.getAnswers(questionIndex);
+    const currentAnswersCount = answersArray.length;
+    if (currentAnswersCount >= this.maxAnswers) {
+      return;
+    }
+    const newAnswer = this.fb.control("");
+    answersArray.push(newAnswer);
   }
-  const newAnswer = this.fb.control("");
-  answersArray.push(newAnswer);
 
-}
+  removeAnswer(questionIndex: number, answerIndex: number) {
+    const answersArray = this.getAnswers(questionIndex);
+    answersArray.removeAt(answerIndex);
+  }
+
+  removeQuestion(questionIndex: number) {
+    this.questions.removeAt(questionIndex);
+  }
 }
