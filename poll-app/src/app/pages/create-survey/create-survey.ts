@@ -94,4 +94,9 @@ export class CreateSurvey {
     const formControl = this.surveyForm.get(fieldName);
     formControl?.reset("");
   }
+
+  isCategoryDropdownOpen: boolean = false;
+  toggleCategoryDropdown(): void {
+    this.isCategoryDropdownOpen = !this.isCategoryDropdownOpen;
+  }
 }

@@ -176,6 +176,22 @@ body{
                 color: #FFB770;
             }
         }
+
+        &.category-dropdown-open{
+            border-radius: 10px;
+            background-color: #D9D9D91F;
+
+            .create-survey__category-arrow{
+                color: #FFB770;
+            }
+        }
+    }
+
+    &__category-arrow{
+        color: #FFFFFF;
+        &.rotate-arrow {
+            transform: rotate(180deg);
+        }
     }
 
     &__dropdown-list{
