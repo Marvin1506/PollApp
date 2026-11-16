@@ -89,4 +89,9 @@ export class CreateSurvey {
   removeQuestion(questionIndex: number) {
     this.questions.removeAt(questionIndex);
   }
+
+  clearField(fieldName: string): void {
+    const formControl = this.surveyForm.get(fieldName);
+    formControl?.reset("");
+  }
 }
