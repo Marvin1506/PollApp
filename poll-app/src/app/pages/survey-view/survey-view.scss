@@ -163,13 +163,26 @@
     &__answer-div{
         display: flex;
         align-items: center;
-        padding-bottom: 9px;
+        margin-bottom: 9px;
+
+        &:hover{
+            background-color: #FFCFA166;
+        }
+
+        &.isChecked{
+            background-color: unset;
+        }
+    }
+
+    &__checkbox-flexbox{
+        position: relative;
     }
 
     &__answer-checkbox{
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
+        cursor: pointer;
         width: 15px;
         height: 15px;
         border-radius: 3px;
@@ -182,6 +195,19 @@
         &:hover{
             cursor: pointer;
         }
+
+        &:checked + .survey-view__checkbox-icon {
+            display: block;
+        }
+    }
+
+    &__checkbox-icon{
+        display: none;
+        position: absolute;
+        top: 2px;
+        left: 5px;
+        cursor: pointer;
+        pointer-events: none;
     }
 
     &__answer-option-headline{
