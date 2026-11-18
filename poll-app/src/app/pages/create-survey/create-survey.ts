@@ -107,6 +107,15 @@ export class CreateSurvey {
     this.isCategoryDropdownOpen = false;
   }
 
+  resetSurveyForm(): void {
+    this.clearField('name');
+    this.clearField('endDate');
+    this.clearField('description');
+
+    this.selectedCategory = 'Choose category';
+    this.isCategoryDropdownOpen = false;
+  }
+
   async saveSurvey(): Promise<void> {
     // Wir holen die Werte aus unserem Formular.
     const formValue = this.surveyForm.value;
@@ -117,6 +126,7 @@ export class CreateSurvey {
     try {
       // Wir rufen unsere Methode im Supabase-Service auf.
       const savedSurvey = await this.supabaseService.createSurvey(surveyData);
+      this.resetSurveyForm();
       console.log('Survey successfully saved:', savedSurvey);
     } catch (error) {
       console.error('Error saving survey:', error);
