@@ -101,11 +101,17 @@ export class CreateSurvey {
     this.isCategoryDropdownOpen = !this.isCategoryDropdownOpen;
   }
 
+  selectedCategory: string = 'Choose category';
+  selectCategory(category: string): void {
+    this.selectedCategory = category;
+    this.isCategoryDropdownOpen = false;
+  }
+
   async saveSurvey(): Promise<void> {
     // Wir holen die Werte aus unserem Formular.
     const formValue = this.surveyForm.value;
     // Wir erstellen das Objekt, das Supabase speichern soll.
-    const surveyData = {Name: formValue.name, Category: formValue.category, Description: formValue.description,
+    const surveyData = {Name: formValue.name, Category: this.selectedCategory, Description: formValue.description,
       EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
     };
     try {
