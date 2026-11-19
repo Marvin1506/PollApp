@@ -124,10 +124,31 @@ export class CreateSurvey {
       EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
     };
     try {
-      // Wir rufen unsere Methode im Supabase-Service auf.
-      const savedSurvey = await this.supabaseService.createSurvey(surveyData);
-      this.resetSurveyForm();
-      console.log('Survey successfully saved:', savedSurvey);
+    // 1. Umfrage speichern und ihre ID zurückbekommen.
+    const savedSurvey = await this.supabaseService.createSurvey(surveyData);
+    // 2. Alle Fragen der Umfrage durchlaufen.
+    for (const question of formValue.questions) {
+      // Wir erstellen das Objekt für die jeweilige Frage.
+      const questionData = {
+        survey_id: savedSurvey.id,
+        question_text: question.questionText,
+        allow_multiple_answers: question.allowMultipleAnswers
+      };
+      // 3. Frage speichern und ihre ID zurückbekommen.
+      const savedQuestion = await this.supabaseService.createQuestion(questionData);
+      // 4. Antwortmöglichkeiten der aktuellen Frage vorbereiten.
+      const answerOptions = question.answers.filter((answer: string) => answer.trim() !== '').map((answer: string) => ({
+        question_id: savedQuestion.id,
+        option_text: answer.trim()
+      }));
+      // 5. Antwortmöglichkeiten speichern.
+      if (answerOptions.length > 0) {
+        await this.supabaseService.createAnswerOptions(answerOptions);
+      }
+    }
+    // 6. Formular nach erfolgreichem Speichern zurücksetzen.
+    this.resetSurveyForm();
+    console.log('Survey successfully saved:', savedSurvey);
     } catch (error) {
       console.error('Error saving survey:', error);
     }

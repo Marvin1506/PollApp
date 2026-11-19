@@ -20,8 +20,24 @@ export class Supabase {
     return this.supabase;
   }
 
-  async createSurvey(surveyData: {Name: string; Category: string; Description: string; EndsAt: string; Status: string;}) {
+  async createSurvey(surveyData: {Name: string; Category: string; Description: string; EndsAt: string | null; Status: string;}) {
     const { data, error } = await this.supabase.from('Surveys').insert(surveyData).select().single();
+    if (error) {
+      throw error;
+    }
+    return data;
+  }
+
+  async createQuestion(questionData: {survey_id: number; question_text: string; allow_multiple_answers: boolean;}) {
+    const { data, error } = await this.supabase.from('Questions').insert(questionData).select().single();
+    if (error) {
+      throw error;
+    }
+    return data;
+  }
+
+  async createAnswerOptions(options: {question_id: number; option_text: string;}[]) {
+    const { data, error } = await this.supabase.from('AnswerOptions').insert(options).select();
     if (error) {
       throw error;
     }
