@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 // FormArray: Erstellt eine dynamische Liste von Formularfeldern.
 // FormBuilder: Hilft uns dabei, FormGroups und FormArrays zu erstellen.
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Supabase } from '../../services/supabase';
 
 @Component({
@@ -22,7 +22,7 @@ export class CreateSurvey {
 
   // FormBuilder ist eine Angular-Hilfsklasse, mit der wir unser Formular erstellen.
   // Wir erstellen unser Hauptformular (surveyForm).
-  constructor(private fb: FormBuilder, private supabaseService: Supabase){
+  constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
       name: [""],
       endDate: [""],
@@ -149,6 +149,9 @@ export class CreateSurvey {
     // 6. Formular nach erfolgreichem Speichern zurücksetzen.
     this.resetSurveyForm();
     console.log('Survey successfully saved:', savedSurvey);
+    setTimeout(() => {
+      this.router.navigate(['/']);
+    }, 2000);
     } catch (error) {
       console.error('Error saving survey:', error);
     }
