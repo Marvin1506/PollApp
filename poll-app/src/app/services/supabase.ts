@@ -43,4 +43,12 @@ export class Supabase {
     }
     return data;
   }
+
+  async getSurveys() {
+    const { data, error } = await this.supabase.from('Surveys').select('*').order('Created_at', { ascending: false });
+    if (error) {
+      throw error;
+    }
+    return data;
+  }
 }

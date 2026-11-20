@@ -112,6 +112,11 @@
         justify-content: space-between;
     }
 
+    &__button-container{
+        display: flex;
+        align-items: center;
+    }
+
     &__dropdown-label{
         @include mixins.mulish(18px, 700);
         color: #FFFFFF;
