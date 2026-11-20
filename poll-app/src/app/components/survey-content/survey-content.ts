@@ -23,8 +23,8 @@ export class SurveyContent implements OnInit {
     try {
       this.surveys = await this.supabaseService.getSurveys();
       const now = new Date();
+      
       this.activeSurveys = this.surveys.filter(survey =>!survey.EndsAt || new Date(survey.EndsAt) >= now);
-
       this.pastSurveys = this.surveys.filter(survey =>survey.EndsAt && new Date(survey.EndsAt) < now);
 
       this.endingSoonSurveys = this.activeSurveys.filter(survey => survey.EndsAt).sort((a, b) =>
