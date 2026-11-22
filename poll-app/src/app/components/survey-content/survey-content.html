@@ -2,21 +2,13 @@
     <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
 
     <div class="survey-content__ending-surveys-div">
-        <div class="survey-content__surveys" routerLink="/survey-view">
-            <h3 class="survey-content__category-headline" id="survey-category-1">Team activities</h3>
-            <h1 class="survey-content__event-headline" id="survey-title-1"> Let's Plan the Next Team Event Together</h1>
-            <div class="survey-content__deadline-batch" id="survey-deadline-1">Ends in 1 day</div>
-        </div>
-        <div class="survey-content__surveys">
-            <h3 class="survey-content__category-headline" id="survey-category-2"></h3>
-            <h1 class="survey-content__event-headline" id="survey-title-2"></h1>
-            <div class="survey-content__deadline-batch" id="survey-deadline-2"></div>
-        </div>
-        <div class="survey-content__surveys">
-            <h3  class="survey-content__category-headline"id="survey-category-3"></h3>
-            <h1 class="survey-content__event-headline" id="survey-title-3"></h1>
-            <div class="survey-content__deadline-batch" id="survey-deadline-3"></div>
-        </div>
+        @for (survey of endingSoonSurveys(); track survey.id) {
+            <div class="survey-content__surveys" routerLink="/survey-view">
+                <h3 class="survey-content__category-headline">{{ survey.Category }}</h3>
+                <h1 class="survey-content__event-headline">{{ survey.Name }}</h1>
+                <div class="survey-content__deadline-batch">{{ getDeadlineText(survey.EndsAt) }}</div>
+            </div>
+        }
     </div>
 
     <div class="survey-content__button-dropdown-div">
