@@ -13,8 +13,8 @@
 
     <div class="survey-content__button-dropdown-div">
         <div class="survey-content__button-container">
-            <button class="survey-content__active-survey-button">Active Survey</button>
-            <button class="survey-content__past-survey-button">Past Survey</button>
+            <button (click)="selectedSurveyType.set('active')" class="survey-content__active-survey-button" [class.marked]="selectedSurveyType() === 'active'">Active Survey</button>
+            <button (click)="selectedSurveyType.set('past')" class="survey-content__past-survey-button" (click)="changeSurveyType('past')">Past Survey</button>
         </div>
         <div class="survey-content__dropdown">
             <div>
@@ -36,12 +36,36 @@
     </div>
 
     <div class="survey-content__survey-list-container">
+        @for (survey of displayedSurveys(); track survey.id) {
         <div class="survey-content__survey-list">
-            <h3 class="survey-content__category-headline-list">Team Activities</h3>
-            <h2 class="survey-content__event-headline-list">Let's Plan the Next Team Event Together</h2>
+
+            <h3 class="survey-content__category-headline-list">
+                {{ survey.Category }}
+            </h3>
+
+            <h2 class="survey-content__event-headline-list">
+                {{ survey.Name }}
+            </h2>
+
             <div class="survey-content__deadline-batch-flexbox">
-                <div class="survey-content__deadline-batch-list">Ends in 1 day</div>
+                @if (survey.EndsAt) {
+                    <div class="survey-content__deadline-batch-list">
+                        @if (selectedSurveyType() === 'active') {
+                            {{ getDeadlineText(survey.EndsAt) }}
+                        } @else {
+                            {{ getPastDateText(survey.EndsAt) }}
+                        }
+                    </div>
+                } @else {
+                    <div class="survey-content__deadline-batch-list">
+                        No deadline
+                    </div>
+                }
             </div>
+
         </div>
+    } @empty {
+        <p>No surveys available.</p>
+    }
     </div>
 </main>

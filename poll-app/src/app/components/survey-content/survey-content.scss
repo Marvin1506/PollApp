@@ -87,6 +87,10 @@
             background-color: #FFCFA1;
             cursor: pointer;
         }
+
+        &.marked{
+            background-color: #FFB770;
+        }
     }
 
     &__past-survey-button{
@@ -106,6 +110,10 @@
         &:hover{
             background-color: #FFCFA1;
             cursor: pointer;
+        }
+
+        &.marked{
+            background-color: #FFB770;
         }
     }
 
@@ -191,7 +199,9 @@
     }
 
     &__deadline-batch-list{
-        @include mixins.mulish(16px, 400);
+        display: flex;
+        align-items: center;
+        @include mixins.mulish(14px, 400);
         color: #221227;
         background-color: #FFCFA1;
         width: 102px;
@@ -202,6 +212,7 @@
         padding-right: 6px;
         padding-bottom: 3px;
         padding-left: 6px;
+        white-space: nowrap;
     }
 }
 
