@@ -13,7 +13,7 @@ export class SurveyView implements OnInit {
 
   survey = signal<any | null>(null);
 
-  constructor(private route: ActivatedRoute,private supabaseService: Supabase) {}
+  constructor(private route: ActivatedRoute, private supabaseService: Supabase) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(async params => {
