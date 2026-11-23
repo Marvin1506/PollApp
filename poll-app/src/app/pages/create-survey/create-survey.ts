@@ -120,8 +120,8 @@ export class CreateSurvey {
     // Wir holen die Werte aus unserem Formular.
     const formValue = this.surveyForm.value;
     // Wir erstellen das Objekt, das Supabase speichern soll.
-    const surveyData = {Name: formValue.name, Category: this.selectedCategory, Description: formValue.description,
-      EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
+    const surveyData = {Name: formValue.name, Category: this.selectedCategory === 'Choose category' ? 'All surveys'
+      : this.selectedCategory, Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
     };
     try {
     // 1. Umfrage speichern und ihre ID zurückbekommen.
