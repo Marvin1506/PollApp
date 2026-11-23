@@ -13,7 +13,7 @@ export const routes: Routes = [
         component: CreateSurvey,
     },
     {
-        path: 'survey-view',
+        path: 'survey-view/:id',
         component: SurveyView,
     },
 ];

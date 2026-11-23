@@ -16,187 +16,112 @@
             </svg>
         </button>
     </div>
-
+    
     <div class="survey-view__survey-result-div">
         <div class="survey-view__survey-container">
-            <div class="survey-view__batch-flexbox">Published</div>
+
+        @if (survey(); as currentSurvey) {
+
+            <!-- Status -->
+            <div class="survey-view__batch-flexbox">
+                {{ currentSurvey.Status }}
+            </div>
+
+            <!-- End date and category -->
             <div class="survey-view__enddate-category-flexbox">
-                <span class="survey-view__enddate-span" id="survey-view__enddate-span">Ends on</span>
-                <span class="survey-view__category-span" id="survey-view__category-span">Category:</span>
+                @if (currentSurvey.EndsAt) {
+                    <span class="survey-view__enddate-span">
+                        Ends on: {{ currentSurvey.EndsAt | date:'dd.MM.yyyy' }}
+                    </span>
+                }
+
+                <span class="survey-view__category-span">
+                    Category: {{ currentSurvey.Category }}
+                </span>
             </div>
-            <h1 class="survey-view__survey-headline" id="survey-view__survey-headline">Lets Plan the Next Team Event Together</h1>
-            <p class="survey-view__description" id="survey-view__description">We want to create team activities that everyone will enjoy - share your preferences
-                and ideas in our survey to help us plan better experiences together.
+
+            <!-- Survey title and description -->
+            <h1 class="survey-view__survey-headline">
+                {{ currentSurvey.Name }}
+            </h1>
+
+            <p class="survey-view__description">
+                {{ currentSurvey.Description }}
             </p>
+
+            <!-- Questions -->
             <div class="survey-view__question-container">
-                <div class="survey-view__first-second-question-div">
+
+                @for (question of currentSurvey.Questions; track question.id; let i = $index) {
+
                     <div class="survey-view__question">
-                        <h2 class="survey-view__first-question-headline">1. Which date would work best for you?</h2>
-                        <span class="survey-view__multiple-answer-info-div" id="survey-view__multiple-answer-info-div">More than one question are possible</span>
+
+                        <!-- Question headline -->
+                        <h2 class="survey-view__first-question-headline">
+                            {{ i + 1 }}. {{ question.question_text }}
+                        </h2>
+
+                        <!-- Multiple answers information -->
+                        @if (question.allow_multiple_answers) {
+                            <span class="survey-view__multiple-answer-info-div">
+                                More than one answer possible
+                            </span>
+                        }
+
+                        <!-- Answer options -->
                         <div class="survey-view__answer-container">
-                            <div [class.isChecked]="answerIsChecked" class="survey-view__answer-div" id="survey-view__answer-1-flebox-1">
-                                <div class="survey-view__checkbox-flexbox">
-                                    <input (click)="answerChecked()" type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-1-checkbox-1">
-                                    <svg class="survey-view__checkbox-icon" width="12" height="10" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M6.1556 12.5078L16.0211 0.427617C16.2539 0.142539 16.5255 0 16.8359 0C17.1464 0 17.418 0.142539 17.6508 0.427617C17.8836 0.712695 18 1.05122 18 1.44321C18 1.83519 17.8836 2.17372 17.6508 2.4588L6.97045 15.5724C6.73763 15.8575 6.46602 16 6.1556 16C5.84518 16 5.57356 15.8575 5.34075 15.5724L0.335252 9.44321C0.102438 9.15813 -0.00911854 8.8196 0.000582034 8.42762C0.0102826 8.03563 0.13154 7.6971 0.364354 7.41203C0.597167 7.12695 0.873634 6.98441 1.19375 6.98441C1.51387 6.98441 1.79034 7.12695 2.02315 7.41203L6.1556 12.5078Z" fill="#35273A"/>
-                                    </svg>
+
+                            @for (answer of question.AnswerOptions; track answer.id; let j = $index) {
+
+                                <div class="survey-view__answer-div">
+
+                                    <div class="survey-view__checkbox-flexbox">
+                                        <input
+                                            [type]="question.allow_multiple_answers ? 'checkbox' : 'radio'"
+                                            class="survey-view__answer-checkbox"
+                                            [id]="'question-' + question.id + '-answer-' + answer.id"
+                                            [name]="'question-' + question.id"
+                                        >
+                                    </div>
+
+                                    <h2 class="survey-view__answer-option-headline">
+                                        {{ getAnswerLabel(j) }}.
+                                    </h2>
+
+                                    <span class="survey-view__answer-date">
+                                        {{ answer.option_text }}
+                                    </span>
+
                                 </div>
-                                <h2 class="survey-view__answer-option-headline">A.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-1-date-1">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-2-flebox-2">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-2-checkbox-2">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">B.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-2-date-2">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-3-flebox-3">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-3-checkbox-3">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">C.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-3-date-3">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-4-flebox-4">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-4-checkbox-4">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-4-date-4">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-5-flebox-5">
-                                <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-5-checkbox-5">
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-5-date-5">12.09.2025, Friday</span>
-                            </div>
+                            }
+
+                            @empty {
+                                <p>No answer options available.</p>
+                            }
+
                         </div>
                     </div>
-                    <div class="survey-view__question">
-                        <h2 class="survey-view__first-question-headline">1. Which date would work best for you?</h2>
-                        <span class="survey-view__multiple-answer-info-div" id="survey-view__multiple-answer-info-div">More than one question are possible</span>
-                        <div class="survey-view__answer-container">
-                            <div class="survey-view__answer-div" id="survey-view__answer-1-flebox-1">
-                                <div class="survey-view__checkbox-flexbox">
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-1-checkbox-1">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">A.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-1-date-1">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-2-flebox-2">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-2-checkbox-2">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">B.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-2-date-2">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-3-flebox-3">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-3-checkbox-3">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">C.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-3-date-3">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-4-flebox-4">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-4-checkbox-4">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-4-date-4">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-5-flebox-5">
-                                <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-5-checkbox-5">
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-5-date-5">12.09.2025, Friday</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="survey-view__third-fourth-question-div">
-                    <div class="survey-view__question">
-                        <h2 class="survey-view__first-question-headline">1. Which date would work best for you?</h2>
-                        <span class="survey-view__multiple-answer-info-div" id="survey-view__multiple-answer-info-div">More than one question are possible</span>
-                        <div class="survey-view__answer-container">
-                            <div [class.isChecked]="answerIsChecked" class="survey-view__answer-div" id="survey-view__answer-1-flebox-1">
-                                <div>
-                                    <input (click)="answerChecked()" type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-1-checkbox-1">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">A.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-1-date-1">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-2-flebox-2">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-2-checkbox-2">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">B.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-2-date-2">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-3-flebox-3">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-3-checkbox-3">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">C.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-3-date-3">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-4-flebox-4">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-4-checkbox-4">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-4-date-4">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-5-flebox-5">
-                                <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-5-checkbox-5">
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-5-date-5">12.09.2025, Friday</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="survey-view__question">
-                        <h2 class="survey-view__first-question-headline">1. Which date would work best for you?</h2>
-                        <span class="survey-view__multiple-answer-info-div" id="survey-view__multiple-answer-info-div">More than one question are possible</span>
-                        <div class="survey-view__answer-container">
-                            <div class="survey-view__answer-div" id="survey-view__answer-1-flebox-1">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-1-checkbox-1">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">A.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-1-date-1">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-2-flebox-2">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-2-checkbox-2">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">B.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-2-date-2">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-3-flebox-3">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-3-checkbox-3">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">C.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-3-date-3">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-4-flebox-4">
-                                <div>
-                                    <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-4-checkbox-4">
-                                </div>
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-4-date-4">19.09.2025, Friday</span>
-                            </div>
-                            <div class="survey-view__answer-div" id="survey-view__answer-5-flebox-5">
-                                <input type="checkbox" class="survey-view__answer-checkbox" id="survey-view__answer-5-checkbox-5">
-                                <h2 class="survey-view__answer-option-headline">D.</h2>
-                                <span class="survey-view__answer-date" id="survey-view__answer-5-date-5">12.09.2025, Friday</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+                }
+
+                @empty {
+                    <p>No questions available.</p>
+                }
+
+                <!-- Complete survey button -->
                 <div class="survey-view__complete-survey-button-div">
-                    <button class="survey-view__complete-survey-button">Complete Survey</button>
+                    <button class="survey-view__complete-survey-button">
+                        Complete Survey
+                    </button>
                 </div>
+
             </div>
-        </div>
+
+        } @else {
+            <p>Loading survey...</p>
+        }
+
+    </div>
         <div class="survey-view__result-container">
             <div class="survey-view__result-solo-question-div">
                 <h1 class="survey-view__result-headline">Survey results <span class="survey-view__result-headline-highlight">LIVE</span></h1>

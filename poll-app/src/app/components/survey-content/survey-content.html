@@ -3,7 +3,7 @@
 
     <div class="survey-content__ending-surveys-div">
         @for (survey of endingSoonSurveys(); track survey.id) {
-            <div class="survey-content__surveys" routerLink="/survey-view">
+            <div class="survey-content__surveys" [routerLink]="['/survey-view', survey.id]">
                 <h3 class="survey-content__category-headline">{{ survey.Category }}</h3>
                 <h1 class="survey-content__event-headline">{{ survey.Name }}</h1>
                 <div class="survey-content__deadline-batch">{{ getDeadlineText(survey.EndsAt) }}</div>
@@ -39,7 +39,7 @@
 
     <div class="survey-content__survey-list-container">
         @for (survey of displayedSurveys(); track survey.id) {
-        <div class="survey-content__survey-list">
+        <div [routerLink]="['/survey-view', survey.id]" class="survey-content__survey-list">
 
             <h3 class="survey-content__category-headline-list">
                 {{ survey.Category }}

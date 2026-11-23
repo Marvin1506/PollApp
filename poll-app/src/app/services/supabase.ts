@@ -51,4 +51,22 @@ export class Supabase {
     }
     return data;
   }
+
+  async getSurveyById(id: number) {
+    const { data, error } = await this.supabase
+      .from('Surveys')
+      .select(`
+        *,
+        Questions (
+          *,
+          AnswerOptions (*)
+        )
+      `)
+      .eq('id', id)
+      .single();
+
+    if (error) throw error;
+
+    return data;
+  }
 }
