@@ -14,14 +14,19 @@ export class SurveyContent implements OnInit {
   endingSoonSurveys = signal<any[]>([]);
   activeSurveys = signal<any[]>([]);
   pastSurveys = signal<any[]>([]);
+  isCategoryDropdownOpen = signal(false);
+  selectedCategory = signal('All surveys');
 
   selectedSurveyType = signal<'active' | 'past'>('active');
   
-  displayedSurveys = computed(() =>
-  this.selectedSurveyType() === 'active'
-    ? this.activeSurveys()
-    : this.pastSurveys()
-);
+  displayedSurveys = computed(() => {
+    const surveys = this.selectedSurveyType() === 'active'? this.activeSurveys() : this.pastSurveys();
+    const category = this.selectedCategory();
+    if (category === 'All surveys') {
+      return surveys;
+    }
+    return surveys.filter(survey => survey.Category === category);
+  });
 
   constructor(private supabaseService: Supabase) {}
 
@@ -77,5 +82,14 @@ export class SurveyContent implements OnInit {
 
   changeSurveyType(type: 'active' | 'past'): void {
     this.selectedSurveyType.set(type);
+  }
+
+  toggleCategoryDropdown(): void {
+    this.isCategoryDropdownOpen.update(value => !value);
+  }
+
+  selectCategory(category: string): void {
+    this.selectedCategory.set(category);
+    this.isCategoryDropdownOpen.set(false);
   }
 }
