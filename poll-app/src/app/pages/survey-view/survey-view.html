@@ -19,109 +19,81 @@
     
     <div class="survey-view__survey-result-div">
         <div class="survey-view__survey-container">
-
-        @if (survey(); as currentSurvey) {
-
-            <!-- Status -->
-            <div class="survey-view__batch-flexbox">
-                {{ currentSurvey.Status }}
-            </div>
-
-            <!-- End date and category -->
-            <div class="survey-view__enddate-category-flexbox">
-                @if (currentSurvey.EndsAt) {
-                    <span class="survey-view__enddate-span">
-                        Ends on: {{ currentSurvey.EndsAt | date:'dd.MM.yyyy' }}
+            @if (survey(); as currentSurvey) {
+                <div class="survey-view__batch-flexbox">
+                    {{ currentSurvey.Status }}
+                </div>
+                <div class="survey-view__enddate-category-flexbox">
+                    @if (currentSurvey.EndsAt) {
+                        <span class="survey-view__enddate-span">
+                            Ends on: {{ currentSurvey.EndsAt | date:'dd.MM.yyyy' }}
+                        </span>
+                    }
+                    <span class="survey-view__category-span">
+                        Category: {{ currentSurvey.Category }}
                     </span>
-                }
-
-                <span class="survey-view__category-span">
-                    Category: {{ currentSurvey.Category }}
-                </span>
-            </div>
-
-            <!-- Survey title and description -->
-            <h1 class="survey-view__survey-headline">
-                {{ currentSurvey.Name }}
-            </h1>
-
-            <p class="survey-view__description">
-                {{ currentSurvey.Description }}
-            </p>
-
-            <!-- Questions -->
-            <div class="survey-view__question-container">
-
-                @for (question of currentSurvey.Questions; track question.id; let i = $index) {
-
-                    <div class="survey-view__question">
-
-                        <!-- Question headline -->
-                        <h2 class="survey-view__first-question-headline">
-                            {{ i + 1 }}. {{ question.question_text }}
-                        </h2>
-
-                        <!-- Multiple answers information -->
-                        @if (question.allow_multiple_answers) {
-                            <span class="survey-view__multiple-answer-info-div">
-                                More than one answer possible
-                            </span>
-                        }
-
-                        <!-- Answer options -->
-                        <div class="survey-view__answer-container">
-
-                            @for (answer of question.AnswerOptions; track answer.id; let j = $index) {
-
-                                <div class="survey-view__answer-div">
-
-                                    <div class="survey-view__checkbox-flexbox">
-                                        <input
-                                            [type]="question.allow_multiple_answers ? 'checkbox' : 'radio'"
-                                            class="survey-view__answer-checkbox"
-                                            [id]="'question-' + question.id + '-answer-' + answer.id"
-                                            [name]="'question-' + question.id"
-                                        >
+                </div>
+                <h1 class="survey-view__survey-headline">
+                    {{ currentSurvey.Name }}
+                </h1>
+                <p class="survey-view__description">
+                    {{ currentSurvey.Description }}
+                </p>
+                <div class="survey-view__question-container">
+                    @for (question of currentSurvey.Questions; track question.id; let i = $index) {
+                        <div class="survey-view__question">
+                            <h2 class="survey-view__first-question-headline">
+                                {{ i + 1 }}. {{ question.question_text }}
+                            </h2>
+                            @if (question.allow_multiple_answers) {
+                                <span class="survey-view__multiple-answer-info-div">
+                                    More than one answer possible
+                                </span>
+                            }
+                            <div class="survey-view__answer-container">
+                                @for (answer of question.AnswerOptions; track answer.id; let j = $index) {
+                                    <div class="survey-view__answer-div">
+                                        <div class="survey-view__checkbox-flexbox">
+                                            <input
+                                                [type]="question.allow_multiple_answers ? 'checkbox' : 'radio'"
+                                                class="survey-view__answer-checkbox"
+                                                [id]="'question-' + question.id + '-answer-' + answer.id"
+                                                [name]="'question-' + question.id"
+                                            >
+                                        </div>
+                                        <h2 class="survey-view__answer-option-headline">
+                                            {{ getAnswerLabel(j) }}.
+                                        </h2>
+                                        <span class="survey-view__answer-date">
+                                            {{ answer.option_text }}
+                                        </span>
                                     </div>
+                                }
+                                @empty {
+                                    <p>No answer options available.</p>
+                                }
 
-                                    <h2 class="survey-view__answer-option-headline">
-                                        {{ getAnswerLabel(j) }}.
-                                    </h2>
-
-                                    <span class="survey-view__answer-date">
-                                        {{ answer.option_text }}
-                                    </span>
-
-                                </div>
-                            }
-
-                            @empty {
-                                <p>No answer options available.</p>
-                            }
-
+                            </div>
                         </div>
+                    }
+
+                    @empty {
+                        <p>No questions available.</p>
+                    }
+
+                    <!-- Complete survey button -->
+                    <div class="survey-view__complete-survey-button-div">
+                        <button class="survey-view__complete-survey-button">
+                            Complete Survey
+                        </button>
                     </div>
 
-                }
-
-                @empty {
-                    <p>No questions available.</p>
-                }
-
-                <!-- Complete survey button -->
-                <div class="survey-view__complete-survey-button-div">
-                    <button class="survey-view__complete-survey-button">
-                        Complete Survey
-                    </button>
                 </div>
 
-            </div>
-
-        } @else {
-            <p>Loading survey...</p>
-        }
-
-    </div>
+            } @else {
+                <p>Loading survey...</p>
+            }
+        </div>
         <div class="survey-view__result-container">
             <div class="survey-view__result-solo-question-div">
                 <h1 class="survey-view__result-headline">Survey results <span class="survey-view__result-headline-highlight">LIVE</span></h1>
