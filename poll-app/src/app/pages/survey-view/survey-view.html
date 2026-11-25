@@ -73,129 +73,25 @@
             }
         </div>
         <div class="survey-view__result-container">
-            <div class="survey-view__result-solo-question-div">
-                <h1 class="survey-view__result-headline">Survey results <span class="survey-view__result-headline-highlight">LIVE</span></h1>
-                <div class="survey-view__results-div">
-                    <h2 class="survey-view__result-question-headline">1.Which Date Would work best for your?</h2>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">A</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">20%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">B</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">40%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">C</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">60%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">D</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">80%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">E</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">100%</div>
+            <h1 class="survey-view__result-headline">Survey results
+                <span class="survey-view__result-headline-highlight">LIVE</span>
+            </h1>
+            @for (result of results(); track result.question_id; let i = $index) {
+                <div class="survey-view__result-solo-question-div">
+                    <div class="survey-view__results-div">
+                        <h2 class="survey-view__result-question-headline">{{ i + 1 }}. {{ result.question_text }}</h2>
+                        @for (option of result.options; track option.answer_text; let j = $index) {
+                            <div class="survey-view__progress-percentage-div">
+                                <h2 class="survey-view__result-letter-headline">{{ getAnswerLabel(j) }}</h2>
+                                <div class="survey-view__progress-bar">
+                                    <div class="survey-view__progress-bar-yellow" [style.width.%]="option.percentage"></div>
+                                </div>
+                                <div class="survey-view__percentage">{{ option.percentage }}%</div>
+                            </div>
+                        }
                     </div>
                 </div>
-            </div>
-            <div class="survey-view__result-solo-question-div">
-                <h1 class="survey-view__result-headline">Survey results <span class="survey-view__result-headline-highlight">LIVE</span></h1>
-                <div class="survey-view__results-div">
-                    <h2 class="survey-view__result-question-headline">1.Which Date Would work best for your?</h2>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">A</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">20%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">B</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">40%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">C</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">60%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">D</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">80%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">E</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">100%</div>
-                    </div>
-                </div>
-            </div>
-            <div class="survey-view__result-solo-question-div">
-                <h1 class="survey-view__result-headline">Survey results <span class="survey-view__result-headline-highlight">LIVE</span></h1>
-                <div class="survey-view__results-div">
-                    <h2 class="survey-view__result-question-headline">1.Which Date Would work best for your?</h2>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">A</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">20%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">B</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">40%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">C</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">60%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">D</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">80%</div>
-                    </div>
-                    <div class="survey-view__progress-percentage-div">
-                        <h2 id="letter-headline" class="survey-view__result-letter-headline">E</h2>
-                        <div id="progress-bar" class="survey-view__progress-bar">
-                            <div class="survey-view__progress-bar-yellow"></div>
-                        </div>
-                        <div id="percentage-value" class="survey-view__percentage">100%</div>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </main>

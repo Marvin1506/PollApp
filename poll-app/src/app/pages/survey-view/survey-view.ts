@@ -14,6 +14,7 @@ export class SurveyView implements OnInit {
   survey = signal<any | null>(null);
   answers = signal<any[]>([]);
   selectedAnswers = signal<Record<number, string[]>>({});
+  results = signal<any[]>([]);
 
   constructor(private route: ActivatedRoute, private supabaseService: Supabase) {}
 
@@ -24,6 +25,7 @@ export class SurveyView implements OnInit {
       try {
         const surveyData = await this.supabaseService.getSurveyById(id);
         this.survey.set(surveyData);
+        await this.loadSurveyResults();
         const questionIds = surveyData.Questions.map((question: any) => question.id);
         const answerData = await this.supabaseService.getAnswersByQuestionIds(questionIds);
         this.answers.set(answerData);
@@ -71,8 +73,31 @@ export class SurveyView implements OnInit {
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
       console.log('Survey successfully submitted!');
+      await this.loadSurveyResults();
     } catch (error) {
       console.error('Error submitting survey:', error);
     }
+  }
+
+  async loadSurveyResults(): Promise<void> {
+    const currentSurvey = this.survey();
+    if (!currentSurvey) return;
+
+    const questionIds = currentSurvey.Questions.map((question: any) => question.id);
+    const answers = await this.supabaseService.getAnswersByQuestionIds(questionIds);
+    const calculatedResults = currentSurvey.Questions.map((question: any) => {
+
+      const questionAnswers = answers.filter((answer: any) => answer.question_id === question.id);
+      const totalAnswers = questionAnswers.length;
+      const options = question.AnswerOptions.map((option: any) => {
+        const count = questionAnswers.filter((answer: any) => answer.answer_text === option.option_text).length;
+        const percentage = totalAnswers > 0 ? Math.round((count / totalAnswers) * 100): 0;
+        return { answer_text: option.option_text, count, percentage};
+      });
+      return { question_id: question.id, question_text: question.question_text, totalAnswers, options};
+    });
+
+    this.results.set(calculatedResults);
+    console.log('Survey results:', this.results());
   }
 }
