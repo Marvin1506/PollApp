@@ -183,18 +183,24 @@
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
+
         cursor: pointer;
         width: 15px;
         height: 15px;
         border-radius: 3px;
         border-width: 1.5px;
         border: 1.5px solid #35273A;
+
         margin-bottom: 0px;
         margin-top: 0px;
         margin-right: 19px;
 
         &:hover{
             cursor: pointer;
+        }
+
+        &:checked{
+            background-color: #FFB770;
         }
 
         &:checked + .survey-view__checkbox-icon {
@@ -205,8 +211,8 @@
     &__checkbox-icon{
         display: none;
         position: absolute;
-        top: 2px;
-        left: 5px;
+        top: 2.5px;
+        left: 5.2px;
         cursor: pointer;
         pointer-events: none;
     }

@@ -63,4 +63,10 @@ export class Supabase {
     if (error) throw error;
     return data;
   }
+
+  async submitAnswers(answers: any[]) {
+    const { data, error } = await this.supabase.from('Answers').insert(answers);
+    if (error) throw error;
+    return data;
+  }
 }
