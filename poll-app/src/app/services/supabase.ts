@@ -69,4 +69,10 @@ export class Supabase {
 
     return data;
   }
+
+  async getAnswersByQuestionIds(questionIds: number[]) {
+    const { data, error } = await this.supabase.from('Answers').select('*').in('question_id', questionIds);
+    if (error) throw error;
+    return data;
+  }
 }

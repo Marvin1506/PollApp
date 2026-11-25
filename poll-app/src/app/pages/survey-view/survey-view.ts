@@ -12,6 +12,7 @@ import { DatePipe } from '@angular/common';
 export class SurveyView implements OnInit {
 
   survey = signal<any | null>(null);
+  answers = signal<any[]>([]);
 
   constructor(private route: ActivatedRoute, private supabaseService: Supabase) {}
 
@@ -22,6 +23,9 @@ export class SurveyView implements OnInit {
       try {
         const surveyData = await this.supabaseService.getSurveyById(id);
         this.survey.set(surveyData);
+        const questionIds = surveyData.Questions.map((question: any) => question.id);
+        const answerData = await this.supabaseService.getAnswersByQuestionIds(questionIds);
+        this.answers.set(answerData);
         console.log('Loaded survey:', this.survey());
 
       } catch (error) {
