@@ -68,6 +68,7 @@
         padding: 40px;
         background-color: #8E70991A;
         margin-top: 40px;
+        position: relative;
     }
 
     &__batch-flexbox{
@@ -292,6 +293,9 @@
     &__complete-survey-button-div{
         display: flex;
         justify-content: flex-end;
+        position: absolute;
+        bottom: 40px;
+        right: 40px;
     }
 
     &__complete-survey-button{
