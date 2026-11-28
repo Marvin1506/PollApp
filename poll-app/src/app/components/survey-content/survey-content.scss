@@ -48,6 +48,7 @@
 
     &__ending-surveys-div{
         display: flex;
+        flex-direction: column;
     }
 
     &__surveys{
@@ -285,16 +286,67 @@
     }
 
     @media screen and (max-width: 1130px) {
+        padding-left: 16px;
+        padding-right: 16px;
+        align-items: center;
+
+        &__ending-soon-headline{
+            font-size: 24px;
+        }
+
         &__button-dropdown-div{
             flex-direction: column;
         }
 
         &__survey-list-container{
             flex-direction: column;
+            max-height: none;
         }
 
-        &__survey-list-container{
-            max-height: none;
+        &__ending-surveys-div{
+            max-width: 340px;
+            min-width: 340px;
+            width: 340px;
+            overflow-x: auto;
+        }
+
+        &__surveys{
+            height: 233px;
+            width: 255px;
+        }
+
+        &__event-headline{
+            font-size: 24px;
+        }
+
+        &__deadline-batch{
+            margin-top: 45px;
+            width: 109px;
+            height: 24px;
+            
+        }
+
+        &__active-survey-button{
+            width: 106px;
+            height: 23px;
+        }
+
+        &__past-survey-button{
+            width: 96px;
+            height: 23px;
+        }
+
+        &__dropdown-icon-category-div{
+            margin-top: 48px;
+        }
+
+        &__dropdown{
+            max-width: 206px;
+        }
+
+        &__dropdown-list{
+            top: 70px;
+            width: 198px;
         }
 
         &__deadline-batch-flexbox{
@@ -303,7 +355,11 @@
         }
 
         &__survey-list{
-            min-height: 343px;
+            min-height: 150px;
+            height: 150px;
+            min-width: 340px;
+            width: 340px;
+            max-width: 340px;
         }
 
     }

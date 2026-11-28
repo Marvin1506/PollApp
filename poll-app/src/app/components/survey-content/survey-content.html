@@ -1,7 +1,7 @@
 <main class="survey-content">
-    <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
 
     <div class="survey-content__ending-surveys-div">
+        <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
         @for (survey of endingSoonSurveys(); track survey.id) {
             <div class="survey-content__surveys" [routerLink]="['/survey-view', survey.id]">
                 <h3 class="survey-content__category-headline">{{ survey.Category }}</h3>

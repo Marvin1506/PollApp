@@ -52,20 +52,22 @@
         border: none;
         @include mixins.mulish(18px, bold);
 
-        &:hover{
-            width: 172px;
-            transition: 0.3s;
-            background-color: #FFB770;
-        }
+        @media (hover: hover) and (pointer: fine) {
+            &:hover{
+                width: 172px;
+                transition: 0.3s;
+                background-color: #FFB770;
+            }
 
-        &:hover .header-home__button-text{
-            transition: 0.3s;
-            margin-right: 10px;
-        }
+            &:hover .header-home__button-text{
+                transition: 0.3s;
+                margin-right: 10px;
+            }
 
-        &:hover .header-home__button-icon{
-            transition: 0.3s;
-            display: unset;
+            &:hover .header-home__button-icon{
+                transition: 0.3s;
+                display: unset;
+            }
         }
     }
 
@@ -80,8 +82,6 @@
     }
 
     &__header-image-mobile{
-        width: 420px;
-        height: 420px;
         margin-left: 40px;
         display: none;
     }
@@ -97,13 +97,60 @@
     }
 
     @media screen and (max-width: 1130px){
+        padding-left: 16px;
+        padding-right: 16px;
+        align-items: center;
+
+        &__flexbox-text-button-img-div{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__text-button-img-div{
+            align-items: center;
+        }
+
+        &__logo{
+            height: 48px;
+            width: 119px;
+        }
+
+        &__feedback-headline{
+            font-size: 62px;
+            max-width: 335px;
+            line-height: 50px;
+        }
+
         &__header-image{
             display: none;
         }
 
         &__header-image-mobile{
             display: block;
+            margin-left: 0px;
+            max-width: 340px;
+        }
+
+        &__feedback-description{
+            font-size: 18px;
+            max-width: 335px;
+        }
+
+        &__button{
+            width: 172px;
+            height: 48px;
+            background-color: #FFB770;
+        }
+
+        &__button-icon{
+            display: unset;
+            margin-left: 12px;
+            margin-top: 1px;
         }
         
+        &__surveys-headline{
+            font-size: 54px;
+        }
     }
 }
