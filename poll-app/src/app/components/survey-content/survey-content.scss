@@ -150,6 +150,8 @@
 
     &__survey-list{
         flex: 0 0 calc((100% - 20px) / 2);
+        display: flex;
+        flex-direction: column;
         height: 150px;
         min-height: 150px;
         box-sizing: border-box;
@@ -280,6 +282,30 @@
     &__no-surveys-info{
         @include mixins.mulish(16px, 400);
         color: #FFFFFF;
+    }
+
+    @media screen and (max-width: 1130px) {
+        &__button-dropdown-div{
+            flex-direction: column;
+        }
+
+        &__survey-list-container{
+            flex-direction: column;
+        }
+
+        &__survey-list-container{
+            max-height: none;
+        }
+
+        &__deadline-batch-flexbox{
+            align-items: flex-end;
+            margin-top: auto;
+        }
+
+        &__survey-list{
+            min-height: 343px;
+        }
+
     }
 }
 

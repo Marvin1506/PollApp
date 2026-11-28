@@ -79,6 +79,13 @@
         margin-left: 40px;
     }
 
+    &__header-image-mobile{
+        width: 420px;
+        height: 420px;
+        margin-left: 40px;
+        display: none;
+    }
+
     &__surveys-div{
         display: flex;
         justify-content: center;
@@ -87,5 +94,16 @@
     &__surveys-headline{
         @include mixins.nerko(72px);
         color: #FFB770;
+    }
+
+    @media screen and (max-width: 1130px){
+        &__header-image{
+            display: none;
+        }
+
+        &__header-image-mobile{
+            display: block;
+        }
+        
     }
 }
