@@ -9,10 +9,15 @@ body{
     justify-content: center;
     align-items: center;
     max-width: 1440px;
+    width: 100%;
     min-height: 100vh;
-    padding: 40px 0;
+    padding: 0;
     margin: 0 auto;
     box-sizing: border-box;
+
+    &__logo-mobile{
+        display: none;
+    }
 
     &__survey-container{
         width: 1166px;
@@ -28,6 +33,10 @@ body{
         padding-bottom: 40px;
         padding-left: 54px;
         background-color: #35273A;
+    }
+
+    &__cancel-button-mobile{
+        display: none;
     }
 
     &__draft-batch{
@@ -509,6 +518,102 @@ body{
             background-color: #FFB770;
             cursor: pointer;
             width: 130px;
+        }
+    }
+
+    @media screen and (max-width: 1200px) {
+        align-items: unset;
+        width: 100%;
+
+        form {
+            width: 100%;
+        }
+
+        &__logo-mobile{
+            display: unset;
+            margin-top: 48px;
+            margin-bottom: 54px;
+        }
+
+        &__logo-survey-flexbox {
+            width: 100%;
+        }
+
+        &__survey-container{
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 1440px;
+            height: auto;
+            min-height: 844px;
+            gap: 48px;
+            border-radius: 5px 100px 5px 5px;
+            padding: 40px 54px;
+            background-color: #35273A;
+            box-sizing: border-box;
+        }
+
+        &__cancel-button{
+            display: none;
+        }
+
+        &__cancel-button-mobile{
+            display: unset;
+        }
+
+        &__draft-batch-container{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        &__cancel-button-mobile{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 39px;
+            height: 32px;
+            padding-top: 8px;
+            padding-right: 12px;
+            padding-bottom: 8px;
+            padding-left: 12px;
+            gap: 10px;
+            border-radius: 10px;
+            background-color: #FFB7704D;
+        }
+
+        &__survey-template{
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            width: 100%;
+            min-height: 549px;
+            height: auto;
+            border-radius: 5px 80px 5px 5px;
+            padding: 40px 32px;
+            background-color: rgba(142, 112, 153, 0.16);
+            box-sizing: border-box;
+        }
+
+        &__survey-head-container{
+            justify-content: unset;
+            flex-direction: column;
+        }
+
+        &__questions-wrapper{
+            flex-wrap: unset;
+            flex-direction: column;
+        }
+
+        &__question-flexbox-container{
+            flex: 1 1;
+        }
+
+        &__question-flexbox-container:nth-child(2) {
+            padding-left: 0px;
+        }
+
+        &__question-flexbox-container:nth-child(4) {
+            padding-left: 0px;
         }
     }
 }
