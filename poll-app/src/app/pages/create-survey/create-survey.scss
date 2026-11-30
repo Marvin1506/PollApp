@@ -115,6 +115,12 @@ body{
         justify-content: space-between;
     }
 
+    &__survey-name-headline-mobile-flexbox{
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+
     &__survey-name-headline{
         @include mixins.mulish(18px, 700);
         color: #FEFDFF;
@@ -594,6 +600,47 @@ body{
             box-sizing: border-box;
         }
 
+        &__name-input-flexbox{
+            width: 100%;
+        }
+
+        &__name-input{
+            width: 100%;
+        }
+
+        &__enddate-category-flexbox{
+            max-width: unset;
+            width: 100%;
+        }
+
+        &__enddate-input{
+            width: 100%;
+        }
+
+        &__description-input{
+            width: 100%;
+        }
+
+        &__question-icon-container{
+            width: 100%;
+        }
+
+        &__question-input{
+            width: 100%;
+        }
+        
+        &__answers-checkbox-container{
+            width: 100%;
+        }
+
+        &__question-element-div{
+            width: 100%;
+        }
+
+        &__question-element-input{
+            width: 100%;
+        }
+
         &__survey-head-container{
             justify-content: unset;
             flex-direction: column;
@@ -614,6 +661,22 @@ body{
 
         &__question-flexbox-container:nth-child(4) {
             padding-left: 0px;
+        }
+
+        &__next-question-button-flexbox{
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        &__publish-button-flexbox{
+            justify-content: center;
+        }
+
+        &__publish-button{
+            background-color: #FFB770;
+            width: 130px;
+            margin-right: 0px;
         }
     }
 }
