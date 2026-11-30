@@ -1,20 +1,22 @@
 <main class="survey-content">
 
-    <div class="survey-content__ending-surveys-div">
+    <div>
         <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
-        @for (survey of endingSoonSurveys(); track survey.id) {
-            <div class="survey-content__surveys" [routerLink]="['/survey-view', survey.id]">
-                <h3 class="survey-content__category-headline">{{ survey.Category }}</h3>
-                <h1 class="survey-content__event-headline">{{ survey.Name }}</h1>
-                <div class="survey-content__deadline-batch">{{ getDeadlineText(survey.EndsAt) }}</div>
-            </div>
-        }
+        <div class="survey-content__ending-surveys-div">
+            @for (survey of endingSoonSurveys(); track survey.id) {
+                <div class="survey-content__surveys" [routerLink]="['/survey-view', survey.id]">
+                    <h3 class="survey-content__category-headline">{{ survey.Category }}</h3>
+                    <h1 class="survey-content__event-headline">{{ survey.Name }}</h1>
+                    <div class="survey-content__deadline-batch">{{ getDeadlineText(survey.EndsAt) }}</div>
+                </div>
+            }
+        </div>
     </div>
 
     <div class="survey-content__button-dropdown-div">
         <div class="survey-content__button-container">
             <button (click)="selectedSurveyType.set('active')" class="survey-content__active-survey-button" [class.marked]="selectedSurveyType() === 'active'">Active Survey</button>
-            <button (click)="selectedSurveyType.set('past')" class="survey-content__past-survey-button" (click)="changeSurveyType('past')">Past Survey</button>
+            <button (click)="selectedSurveyType.set('past')" class="survey-content__past-survey-button" [class.marked]="selectedSurveyType() === 'past'" (click)="changeSurveyType('past')">Past Survey</button>
         </div>
         <div class="survey-content__dropdown">
             <div class="survey-content__dropdown-icon-category-div" (click)="toggleCategoryDropdown()">

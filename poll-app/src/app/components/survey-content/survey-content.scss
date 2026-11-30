@@ -6,6 +6,7 @@
     max-width: 1230px;
     margin: 0 auto;
     box-sizing: border-box;
+    padding-bottom: 31px;
 
     &__ending-soon-headline{
         @include mixins.mulish(32px, 500);
@@ -48,7 +49,6 @@
 
     &__ending-surveys-div{
         display: flex;
-        flex-direction: column;
     }
 
     &__surveys{
@@ -130,8 +130,6 @@
         flex-wrap: wrap;
         column-gap: 20px;
         row-gap: 20px;
-        min-height: 500px;
-        max-height: 500px;
         overflow-y: auto;
 
         &::-webkit-scrollbar {
@@ -308,6 +306,8 @@
             min-width: 340px;
             width: 340px;
             overflow-x: auto;
+            display: flex;
+            flex-direction: unset;
         }
 
         &__surveys{
