@@ -154,6 +154,12 @@ body{
         }
     }
 
+    &__delete-name-icon-mobile{
+        color: #FFFFFF;
+        display: none;
+
+    }
+
     &__enddate-category-flexbox{
         display: flex;
         justify-content: space-between;
@@ -181,6 +187,34 @@ body{
         padding-left: 8px;
         padding-right: 8px;
         height: 32px;
+
+        &:hover{
+            cursor: pointer;
+            border-radius: 10px;
+            background-color: #D9D9D91F;
+
+            .create-survey__category-arrow{
+                color: #FFB770;
+            }
+        }
+
+        &.category-dropdown-open{
+            border-radius: 10px;
+            background-color: #D9D9D91F;
+
+            .create-survey__category-arrow{
+                color: #FFB770;
+            }
+        }
+    }
+
+    &__category-arrow-flexbox-mobile{
+        display: none;
+        align-items: center;
+        position: relative;
+        padding-right: 8px;
+        height: 32px;
+        width: fit-content;
 
         &:hover{
             cursor: pointer;
@@ -258,6 +292,16 @@ body{
         @include mixins.inputSurvey;
         width: 200px;
         height: 37px;
+    }
+
+    &__description-container{
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__description-headline-flexbox{
+        display: flex;
+        justify-content: space-between;
     }
 
     &__description-headline{
@@ -608,6 +652,22 @@ body{
             width: 100%;
         }
 
+        &__delete-name-icon{
+            display: none;
+        }
+
+        &__delete-name-icon-mobile{
+            display: unset;
+        }
+
+        &__category-arrow-flexbox{
+            display: none;
+        }
+
+        &__category-arrow-flexbox-mobile{
+            display: flex;
+        }
+
         &__enddate-category-flexbox{
             max-width: unset;
             width: 100%;
@@ -625,8 +685,25 @@ body{
             width: 100%;
         }
 
+        &__question-element-flexbox{
+            flex-direction: column;
+        }
+
+        &__question-element-flexbox-mobile{
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        &__question-element-input{
+            padding-right: 0px;
+            padding-left: 0px;
+        }
+
         &__question-input{
             width: 100%;
+            padding-right: 0px;
+            padding-left: 0px;
         }
         
         &__answers-checkbox-container{
