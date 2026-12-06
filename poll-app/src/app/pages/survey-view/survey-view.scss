@@ -58,6 +58,8 @@
 
     &__survey-result-div{
         display: flex;
+        flex-direction: column;
+        align-items: center;
     }
 
     &__survey-container{
@@ -125,6 +127,10 @@
 
     &__question-container{
         padding-top: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        row-gap: 32px;
     }
 
     &__first-second-question-div{
@@ -141,6 +147,7 @@
 
     &__question{
         max-width: 300px;
+        width: calc(50% - 16px);
     }
 
     &__first-question-headline{
@@ -317,6 +324,24 @@
 
         &:hover{
             background-color: #FFCFA1;
+        }
+    }
+
+    @media screen and (max-width: 1200px)  {
+        &__survey-container{
+            width: calc(100% - 32px);
+            height: auto;
+            margin-top: 20px;
+            box-sizing: border-box;
+        }
+
+        &__question-container{
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__complete-survey-button-div{
+            position: unset;
         }
     }
 }
