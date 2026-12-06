@@ -284,30 +284,44 @@
     }
 
     @media screen and (max-width: 1200px) {
-        padding-left: 16px;
-        padding-right: 16px;
         align-items: center;
 
         &__ending-soon-headline{
             font-size: 24px;
+            text-align: center;
         }
 
         &__button-dropdown-div{
             flex-direction: column;
         }
 
+        &__ending-soon-container {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
         &__survey-list-container{
             flex-direction: column;
             max-height: none;
+            max-width: unset;
+            width: 100%;
+            padding-left: 16px;
+            padding-right: 16px;
+            box-sizing: border-box;
         }
 
-        &__ending-surveys-div{
-            max-width: 340px;
-            min-width: 340px;
-            width: 340px;
+       &__ending-surveys-div {
+            width: calc(100%);
+            min-width: 0;
+            max-width: unset;
+            box-sizing: border-box;
             overflow-x: auto;
+            overflow-y: hidden;
             display: flex;
-            flex-direction: unset;
+            flex-direction: row;
+            padding-left: 16px;
+            scrollbar-width: none;
         }
 
         &__surveys{
@@ -358,8 +372,8 @@
             min-height: 150px;
             height: 150px;
             min-width: 340px;
-            width: 340px;
-            max-width: 340px;
+            width: 100%;
+            max-width: unset;
         }
 
     }
