@@ -84,11 +84,21 @@ export class CreateSurvey {
 
   removeAnswer(questionIndex: number, answerIndex: number) {
     const answersArray = this.getAnswers(questionIndex);
+    if (answersArray.length <= 1) {
+      return;
+    }
     answersArray.removeAt(answerIndex);
   }
 
   removeQuestion(questionIndex: number) {
+    if (this.questions.length <= 1) {
+      return;
+    }
     this.questions.removeAt(questionIndex);
+  }
+
+  getAnswerLabel(index: number): string {
+    return String.fromCharCode(65 + index);
   }
 
   clearField(fieldName: string): void {
