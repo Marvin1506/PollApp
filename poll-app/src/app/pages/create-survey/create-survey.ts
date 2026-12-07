@@ -84,7 +84,7 @@ export class CreateSurvey {
 
   removeAnswer(questionIndex: number, answerIndex: number) {
     const answersArray = this.getAnswers(questionIndex);
-    if (answersArray.length <= 1) {
+    if (answersArray.length <= 2) {
       return;
     }
     answersArray.removeAt(answerIndex);
