@@ -59,13 +59,14 @@ body{
         display: flex;
         justify-content: space-between;
         align-items: center;
+        margin-bottom: 32px;
     }
 
     &__new-survey-headline{
         @include mixins.nerko(56px);
         color: #EE9236;
-        margin-bottom: 32px;
         margin-top: 0px;
+        margin-bottom: 0px;
     }
 
     &__cancel-button{
@@ -589,6 +590,14 @@ body{
             width: 100%;
         }
 
+        &__new-survey-headline{
+            line-height: 42px;
+        }
+
+        &__headline-button-container{
+            margin-bottom: 0px;
+        }
+
         &__survey-container{
             display: flex;
             flex-direction: column;
@@ -598,7 +607,7 @@ body{
             min-height: 844px;
             gap: 48px;
             border-radius: 5px 100px 5px 5px;
-            padding: 40px 54px;
+            padding: 40px 35px;
             background-color: #35273A;
             box-sizing: border-box;
         }
@@ -614,6 +623,7 @@ body{
         &__draft-batch-container{
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
 
         &__cancel-button-mobile{
@@ -639,7 +649,7 @@ body{
             min-height: 549px;
             height: auto;
             border-radius: 5px 80px 5px 5px;
-            padding: 40px 32px;
+            padding: 40px 20px;
             background-color: rgba(142, 112, 153, 0.16);
             box-sizing: border-box;
         }
@@ -671,10 +681,25 @@ body{
         &__enddate-category-flexbox{
             max-width: unset;
             width: 100%;
+            margin-bottom: 8px;
+        }
+
+        &__enddate-headline{
+            margin-bottom: 0px;
+            max-width: 180px;
         }
 
         &__enddate-input{
             width: 100%;
+        }
+
+        &__description-headline-flexbox{
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        &__description-headline{
+            max-width: 180px;
         }
 
         &__description-input{
@@ -692,7 +717,9 @@ body{
         &__question-element-flexbox-mobile{
             display: flex;
             justify-content: space-between;
+            align-items: center;
             width: 100%;
+            margin-bottom: 4px;
         }
 
         &__question-element-input{

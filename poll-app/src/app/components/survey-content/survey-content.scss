@@ -371,9 +371,11 @@
         &__survey-list{
             min-height: 150px;
             height: 150px;
-            min-width: 340px;
+            min-width: 320px;
             width: 100%;
             max-width: unset;
+            box-sizing: border-box;
+            min-width: unset;
         }
 
     }
