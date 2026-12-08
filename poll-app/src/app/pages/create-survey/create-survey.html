@@ -1,8 +1,12 @@
+<!-- Main layout of the survey creation page. -->
 <main class="create-survey">
+    <!-- Displays the mobile logo and contains the survey creation form. -->
     <div class="create-survey__logo-survey-flexbox">
         <img class="create-survey__logo-mobile" src="./img/poll-logo-mobile.png" routerLink="/" alt="">
+        <!-- Reactive form used to create and configure a new survey. -->
         <form [formGroup]="surveyForm">
             <div class="create-survey__survey-container">
+                <!-- Displays the draft status and the mobile cancel button. -->
                 <div class="create-survey__draft-batch-container">
                     <div class="create-survey__draft-batch">Draft</div>
                     <div class="create-survey__cancel-button-mobile" routerLink="/">
@@ -11,6 +15,7 @@
                         </svg>
                     </div>
                 </div>
+                <!-- Displays the page heading and the desktop cancel button. -->
                 <div class="create-survey__headline-button-container">
                     <h1 class="create-survey__new-survey-headline">Create new Survey</h1>
                     <button class="create-survey__cancel-button" routerLink="/">
@@ -20,9 +25,13 @@
                         </svg>
                     </button>
                 </div>
+                <!-- Contains all fields and controls required to configure the survey. -->
                 <div class="create-survey__survey-template">
+                    <!-- Collects the survey name, category, end date, and description. -->
                     <div class="create-survey__survey-head-container">
+                        <!-- Contains the survey name, category selection, and optional end date. -->
                         <div class="create-survey__name-date-container">
+                            <!-- Input field for the survey name, including its clear buttons. -->
                             <div class="create-survey__name-div">
                                 <div class="create-survey__survey-name-headline-mobile-flexbox">
                                     <h2 class="create-survey__survey-name-headline">Survey Name</h2>
@@ -37,6 +46,7 @@
                                     </svg>
                                 </div>
                             </div>
+                            <!-- Mobile category dropdown with selectable survey categories. -->
                             <div (click)="toggleCategoryDropdown()" [class.category-dropdown-open]="isCategoryDropdownOpen" class="create-survey__category-arrow-flexbox-mobile">
                                 <h2 class="create-survey__category-headline">{{ selectedCategory }}</h2>
                                 <svg [class.rotate-arrow]="isCategoryDropdownOpen" class="create-survey__category-arrow" width="15" height="8" viewBox="0 0 15 8" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -52,6 +62,7 @@
                                     <li class="create-survey__list-element" (click)="selectCategory('Technology & Innovation'); $event.stopPropagation()">Technology & Innovation</li>
                                 </ul>
                             </div>
+                            <!-- Optional end date input and category dropdown for desktop layouts. -->
                             <div class="create-survey__enddate-div">
                                 <div class="create-survey__enddate-category-flexbox" (click)="toggleCategoryDropdown()">
                                     <h2 class="create-survey__enddate-headline">Set end date (optional)</h2>
@@ -82,6 +93,7 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Optional description field with buttons to clear its content. -->
                         <div class="create-survey__description-container">
                             <div class="create-survey__description-headline-flexbox">
                                 <h2 class="create-survey__description-headline">Description text (optional)</h2>
@@ -99,9 +111,12 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Dynamic question section managed through an Angular FormArray. -->
                     <div id="questionWrapperNewSurvey" class="create-survey__questions-wrapper" formArrayName="questions">
+                        <!-- Loops through all questions and displays their individual form groups. -->
                         @for (question of questions.controls; track $index; let i = $index) {
                             <div class="create-survey__question-flexbox-container" [formGroupName]="i">
+                                <!-- Displays the question number and buttons to remove the question. -->
                                 <div class="create-survey__question-icon-container">
                                     <h2 class="create-survey__question-headline">{{ i + 1 }}. Question</h2>
                                     <svg (click)="removeQuestion(i)" class="create-survey__delete-name-icon" width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -112,8 +127,10 @@
                                     </svg>
                                 </div>
                                 <div>
-                                <input type="text" class="create-survey__question-input" placeholder="" formControlName="questionText"  [class.input-error]="i === 0 &&questions.at(i).get('questionText')?.invalid &&questions.at(i).get('questionText')?.touched">
+                                    <!-- Input field for the question text with validation styling. -->
+                                    <input type="text" class="create-survey__question-input" placeholder="" formControlName="questionText"  [class.input-error]="i === 0 &&questions.at(i).get('questionText')?.invalid &&questions.at(i).get('questionText')?.touched">
                                 </div>
+                                <!-- Allows users to enable multiple answers for the current question. -->
                                 <div class="create-survey__answers-checkbox-container">
                                     <h2 class="create-survey__answers-headline">Answers</h2>
                                     <div class="create-survey__checkbox-container">
@@ -126,7 +143,9 @@
                                         <label class="create-survey__allow-multiple-answers-label">Allow multiple answers</label>
                                     </div>
                                 </div>
+                                <!-- Dynamic answer options belonging to the current question. -->
                                 <div class="create-survey__question-element-div" formArrayName="answers">
+                                    <!-- Loops through the answer options and displays their labels and inputs. -->
                                     @for (answer of getAnswers(i).controls; track $index; let j = $index) {
                                         <div class="create-survey__question-element-flexbox">
                                             <div class="create-survey__question-element-flexbox-mobile">
@@ -143,6 +162,7 @@
                                         </div>
                                     }
                                 </div>
+                                <!-- Displays the add-answer control while the maximum is not reached. -->
                                 @if (getAnswers(i).length < maxAnswers) {
                                     <div class="create-survey__add-answer-flexbox">
                                         <h2 class="create-survey__add-answer-headline" id="addAnswerHeadline" (click)="addAnswer(i)">
@@ -158,6 +178,7 @@
                                 }
                             </div>
                         }
+                        <!-- Displays the button to add another question while the limit allows it. -->
                         @if (questions.length < maxQuestions) {
                             <div class="create-survey__next-question-button-flexbox">
                                 <button type="button" class="create-survey__next-question-button" (click)="addQuestion()">
@@ -172,6 +193,7 @@
                         }
                     </div>
                 </div>
+                <!-- Handles survey publishing, validation feedback, and success animation. -->
                 <div class="create-survey__publish-button-flexbox">
                     <button (click)="saveSurvey()" class="create-survey__publish-button" id="publishButton">
                         <p class="create-survey__publish-button-text">Publish</p>
@@ -179,11 +201,13 @@
                             <path d="M6.1556 12.5078L16.0211 0.427617C16.2539 0.142539 16.5255 0 16.8359 0C17.1464 0 17.418 0.142539 17.6508 0.427617C17.8836 0.712695 18 1.05122 18 1.44321C18 1.83519 17.8836 2.17372 17.6508 2.4588L6.97045 15.5724C6.73763 15.8575 6.46602 16 6.1556 16C5.84518 16 5.57356 15.8575 5.34075 15.5724L0.335252 9.44321C0.102438 9.15813 -0.00911854 8.8196 0.000582034 8.42762C0.0102826 8.03563 0.13154 7.6971 0.364354 7.41203C0.597167 7.12695 0.873634 6.98441 1.19375 6.98441C1.51387 6.98441 1.79034 7.12695 2.02315 7.41203L6.1556 12.5078Z" fill="#35273A"/>
                         </svg>
                     </button>
+                    <!-- Displays an error message when required fields are missing. -->
                     @if (showValidationError) {
                     <p class="create-survey__error-message">
                         Please fill in all required fields.
                     </p>
                     }
+                    <!-- Displays a confirmation animation after the survey is published. -->
                     <div class="create-survey__is-published-container" [class.fly-in]="showPublishedAnimation">
                         <p class="create-survey__is-published-text">Your survey is now published!</p>
                     </div>
