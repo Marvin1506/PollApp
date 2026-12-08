@@ -229,7 +229,7 @@ export class CreateSurvey {
     if (!this.validateSurvey()) {return;}
 
     const formValue = this.surveyForm.value;
-    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory,Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(),Status: 'Published'};
+    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory, Description: formValue.description, EndsAt: formValue.endDate? new Date(formValue.endDate).toISOString(): null, Status: 'Published'};
 
     try {
       const savedSurvey = await this.supabaseService.createSurvey(surveyData);
