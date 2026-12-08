@@ -209,53 +209,88 @@ export class CreateSurvey {
   showPublishedAnimation = false;
 
   /**
-   * Validates and saves the survey, its questions, and answer options
-   * to Supabase. Navigates back to the home page after successful saving.
-   * Complete description in function because of the complexity of the process.
+   * Validates the survey form before starting the saving process.
+   * Retrieves the form values and prepares the survey data in the
+   * format required by the Supabase database.
+   *
+   * First, the survey itself is saved to Supabase. The generated
+   * survey ID is then passed to saveSurveyQuestions() to link all
+   * questions to the newly created survey.
+   *
+   * After all questions and answer options have been saved
+   * successfully, a confirmation animation is displayed and the
+   * form is reset. Finally, the user is redirected to the home page
+   * after a short delay.
+   *
+   * If an error occurs during the saving process, it is caught
+   * and logged to the console.
   */
   async saveSurvey(): Promise<void> {
     if (!this.validateSurvey()) {return;}
-    // Retrieve the values from the survey form.
-    const formValue = this.surveyForm.value;
 
-    // Prepare the survey data for Supabase.
-    const surveyData = {Name: formValue.name, Category: this.selectedCategory === 'Choose category' ? 'All surveys': this.selectedCategory, Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'};
+    const formValue = this.surveyForm.value;
+    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory,Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(),Status: 'Published'};
 
     try {
-    // 1. Save the survey and retrieve its generated ID.
-    const savedSurvey = await this.supabaseService.createSurvey(surveyData);
+      const savedSurvey = await this.supabaseService.createSurvey(surveyData);
+      await this.saveSurveyQuestions(formValue.questions, savedSurvey.id);
+      this.showPublishedAnimation = true;
+      this.resetSurveyForm();
+      setTimeout(() => {this.router.navigate(['/']);}, 5000);
 
-    // 2. Loop through all questions in the form.
-    for (const question of formValue.questions) {
+    } catch (error) {
+      console.error('Error saving survey:', error);
+    }
+  }
 
-      // Prepare the data for the current question.
+  /**
+   * Saves all questions belonging to a specific survey to Supabase.
+   *
+   * Iterates through the questions provided by the survey form
+   * and prepares the corresponding database data for each question.
+   * The survey ID is assigned to every question to establish the
+   * relationship between the survey and its questions.
+   *
+   * After saving a question, its generated ID is used to pass
+   * the associated answer options to saveAnswerOptions().
+   *
+   * This ensures that every question and its answer options
+   * are correctly linked to the corresponding survey.
+  */
+  async saveSurveyQuestions(questions: any[], surveyId: number): Promise<void> {
+    for (const question of questions) {
       const questionData = {
-        survey_id: savedSurvey.id,
+        survey_id: surveyId,
         question_text: question.questionText,
         allow_multiple_answers: question.allowMultipleAnswers
       };
-
-      // 3. Save the question and retrieve its generated ID.
+      
       const savedQuestion = await this.supabaseService.createQuestion(questionData);
+      await this.saveAnswerOptions(question.answers, savedQuestion.id);
+    }
+  }
 
-      // 4. Prepare the answer options and remove empty entries.
-      const answerOptions = question.answers.filter((answer: string) => answer.trim() !== '').map((answer: string) => ({
-        question_id: savedQuestion.id,
+  /**
+   * Saves all valid answer options belonging to a specific question
+   * to Supabase.
+   *
+   * First, empty answer fields are filtered out to prevent invalid
+   * entries from being stored in the database. The remaining answers
+   * are trimmed to remove leading and trailing whitespace and mapped
+   * into objects containing the question ID and the answer text.
+   *
+   * If at least one valid answer option exists, all options are
+   * inserted into the AnswerOptions table through the Supabase service.
+  */
+  async saveAnswerOptions(answers: string[], questionId: number): Promise<void> {
+    const answerOptions = answers.filter((answer: string) => answer.trim() !== '')
+      .map((answer: string) => ({
+        question_id: questionId,
         option_text: answer.trim()
       }));
 
-      // 5. Save the answer options if at least one exists.
-      if (answerOptions.length > 0) {
-        await this.supabaseService.createAnswerOptions(answerOptions);
-      }
-    }
-    this.showPublishedAnimation = true;
-
-    // 6. Reset the form after successful saving.
-    this.resetSurveyForm();
-    setTimeout(() => {this.router.navigate(['/']);}, 5000);
-    } catch (error) {
-      console.error('Error saving survey:', error);
+    if (answerOptions.length > 0) {
+      await this.supabaseService.createAnswerOptions(answerOptions);
     }
   }
 }
