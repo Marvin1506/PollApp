@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 // FormGroup: Fasst mehrere Formularfelder zusammen.
 // FormArray: Erstellt eine dynamische Liste von Formularfeldern.
 // FormBuilder: Hilft uns dabei, FormGroups und FormArrays zu erstellen.
-import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Supabase } from '../../services/supabase';
 
@@ -24,16 +24,26 @@ export class CreateSurvey {
   // Wir erstellen unser Hauptformular (surveyForm).
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
-      name: [""],
+      name: ["", Validators.required],
       endDate: [""],
       category: [""],
       description:[""],
       questions: this.fb.array([]),
     });
     this.addQuestion();
+
+    const firstQuestion = this.questions.at(0) as FormGroup;
+    firstQuestion.get('questionText')?.setValidators(Validators.required);
+    const firstAnswers = firstQuestion.get('answers') as FormArray;
+
+    firstAnswers.at(0).setValidators(Validators.required);
+    firstAnswers.at(1).setValidators(Validators.required);
+    firstQuestion.get('questionText')?.updateValueAndValidity();
+    firstAnswers.at(0).updateValueAndValidity();
+    firstAnswers.at(1).updateValueAndValidity();
   }
 
-   // GETTER: Zugriff auf unser questions-FormArray. Helfer Funktion leichterer Zugriff auf question Array.
+  // GETTER: Zugriff auf unser questions-FormArray. Helfer Funktion leichterer Zugriff auf question Array.
   get questions(): FormArray {
     return this.surveyForm.get("questions") as FormArray;
   }
@@ -126,7 +136,22 @@ export class CreateSurvey {
     this.isCategoryDropdownOpen = false;
   }
 
+  showValidationError = false;
+  validateSurvey(): boolean {
+    if (this.surveyForm.invalid) {
+      this.surveyForm.markAllAsTouched();
+      this.showValidationError = true;
+      return false;
+    }
+    this.showValidationError = false;
+    return true;
+  }
+
+  showPublishedAnimation = false;
   async saveSurvey(): Promise<void> {
+    if (!this.validateSurvey()) {
+      return;
+    }
     // Wir holen die Werte aus unserem Formular.
     const formValue = this.surveyForm.value;
     // Wir erstellen das Objekt, das Supabase speichern soll.
@@ -156,12 +181,13 @@ export class CreateSurvey {
         await this.supabaseService.createAnswerOptions(answerOptions);
       }
     }
+    this.showPublishedAnimation = true;
     // 6. Formular nach erfolgreichem Speichern zurücksetzen.
     this.resetSurveyForm();
     console.log('Survey successfully saved:', savedSurvey);
     setTimeout(() => {
       this.router.navigate(['/']);
-    }, 2000);
+    }, 5000);
     } catch (error) {
       console.error('Error saving survey:', error);
     }

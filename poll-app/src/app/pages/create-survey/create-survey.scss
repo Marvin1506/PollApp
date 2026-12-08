@@ -541,6 +541,7 @@ body{
     &__publish-button-flexbox{
         display: flex;
         justify-content: flex-end;
+        position: relative;
     }
 
     &__publish-button{
@@ -573,8 +574,10 @@ body{
     }
 
     &__is-published-container{
-        display: none;
         @include mixins.nerko(24px);
+        position: absolute;
+        display: none;
+        top: -70px;
         width: 357px;
         height: 169px;
         border-top-left-radius: 5px;
@@ -584,12 +587,36 @@ body{
         opacity: 1;
         color: #35273A;
         background-color: #FEE9D4;
+
+        &.fly-in {
+            display: block;
+            animation: fly-in-right 0.6s ease-out forwards;
+        }
+    }
+
+    @keyframes fly-in-right {
+        from {
+            transform: translateX(calc(100vw));
+            opacity: 1;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
     }
 
     &__is-published-text{
         margin-left: 26px;
         margin-top: 22px;
         line-height: 100%;
+    }
+
+    &__error-message{
+        @include mixins.mulish(16px, 600);
+        color: #FF0000;
+        position: absolute;
+        bottom: 60px;
     }
 
     @media screen and (max-width: 1200px) {
@@ -807,4 +834,8 @@ body{
 
 .display-none{
     display: none;
+}
+
+.input-error {
+  border: 2px solid #e53935 !important;
 }
