@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CreateSurvey } from './create-survey';
 
+/**
+ * Unit tests for the CreateSurvey component.
+*/
 describe('CreateSurvey', () => {
   let component: CreateSurvey;
   let fixture: ComponentFixture<CreateSurvey>;
@@ -15,6 +18,9 @@ describe('CreateSurvey', () => {
     await fixture.whenStable();
   });
 
+  /**
+   * Checks whether the CreateSurvey component is created successfully.
+  */
   it('should create', () => {
     expect(component).toBeTruthy();
   });

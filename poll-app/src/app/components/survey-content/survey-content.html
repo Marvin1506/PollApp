@@ -1,5 +1,6 @@
 <main class="survey-content">
 
+    <!-- Displays the three surveys with the nearest upcoming deadlines. -->
     <div class="survey-content__ending-soon-container">
         <h3 class="survey-content__ending-soon-headline">Ending soon surveys</h3>
         <div class="survey-content__ending-surveys-div">
@@ -13,11 +14,13 @@
         </div>
     </div>
 
+    <!-- Provides buttons to switch between active and past surveys and a category dropdown. -->
     <div class="survey-content__button-dropdown-div">
         <div class="survey-content__button-container">
             <button (click)="selectedSurveyType.set('active')" class="survey-content__active-survey-button" [class.marked]="selectedSurveyType() === 'active'">Active Survey</button>
             <button (click)="selectedSurveyType.set('past')" class="survey-content__past-survey-button" [class.marked]="selectedSurveyType() === 'past'" (click)="changeSurveyType('past')">Past Survey</button>
         </div>
+        <!-- Displays the available survey categories when the dropdown is opened. -->
         <div class="survey-content__dropdown">
             <div class="survey-content__dropdown-icon-category-div" (click)="toggleCategoryDropdown()">
                 <span class="survey-content__dropdown-label">Sort by categories</span>
@@ -39,6 +42,7 @@
         </div>
     </div>
 
+    <!-- Displays the surveys matching the selected type and category. -->
     <div class="survey-content__survey-list-container">
         @for (survey of displayedSurveys(); track survey.id) {
         <div [routerLink]="['/survey-view', survey.id]" class="survey-content__survey-list">
@@ -51,6 +55,7 @@
                 {{ survey.Name }}
             </h2>
 
+            <!-- Shows the remaining time or elapsed time based on the selected survey type. -->
             <div class="survey-content__deadline-batch-flexbox">
                 @if (survey.EndsAt) {
                     <div class="survey-content__deadline-batch-list">
@@ -68,8 +73,9 @@
             </div>
 
         </div>
-    } @empty {
-        <p class="survey-content__no-surveys-info">No surveys in this category available.</p>
-    }
+        } @empty {
+            <!-- Displays a message when no surveys match the selected filters. -->
+            <p class="survey-content__no-surveys-info">No surveys in this category available.</p>
+        }
     </div>
 </main>

@@ -9,8 +9,14 @@ import { DatePipe } from '@angular/common';
   styleUrl: './survey-view.scss',
   templateUrl: './survey-view.html',
 })
+
+/**
+ * Displays a single survey, handles answer selection and submission,
+ * and calculates the survey results.
+*/
 export class SurveyView implements OnInit {
 
+  // Signals storing the survey data, submitted answers, selected answers, and calculated results.
   survey = signal<any | null>(null);
   answers = signal<any[]>([]);
   selectedAnswers = signal<Record<number, string[]>>({});
@@ -18,6 +24,10 @@ export class SurveyView implements OnInit {
 
   constructor(private route: ActivatedRoute, private supabaseService: Supabase) {}
 
+  /**
+   * Retrieves the survey ID from the route parameters.
+   * Loads the corresponding survey, its results, and submitted answers.
+  */
   ngOnInit(): void {
     this.route.paramMap.subscribe(async params => {
       const id = Number(params.get('id'));
@@ -37,11 +47,17 @@ export class SurveyView implements OnInit {
     });
   }
 
+  /**
+   * Converts an answer index into an alphabetical label (A, B, C, etc.).
+  */
   getAnswerLabel(index: number): string {
     return String.fromCharCode(65 + index);
   }
 
-  //description for code will be added here.
+  /**
+   * Updates the selected answers for a question.
+   * Supports both single-choice inputs and multiple-choice checkboxes.
+  */
   onAnswerChange(questionId: number,answerText: string,event: Event): void {
     const input = event.target as HTMLInputElement;
     const currentAnswers = this.selectedAnswers();
@@ -56,10 +72,13 @@ export class SurveyView implements OnInit {
     } else {
       this.selectedAnswers.set({...currentAnswers,[questionId]: [answerText]});
     }
-    console.log(this.selectedAnswers());
   }
 
 
+  /**
+   * Collects the selected answers and submits them to Supabase.
+   * Reloads the survey results after successful submission.
+  */
   async submitSurvey(): Promise<void> {
     const selectedAnswers = this.selectedAnswers();
     const answersToInsert = Object.entries(selectedAnswers)
@@ -69,7 +88,6 @@ export class SurveyView implements OnInit {
           answer_text: answerText
         }))
       );
-    console.log('Answers to insert:', answersToInsert);
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
       console.log('Survey successfully submitted!');
@@ -79,6 +97,10 @@ export class SurveyView implements OnInit {
     }
   }
 
+  /**
+   * Loads all submitted answers and calculates the answer count
+   * and percentage for each answer option of every question.
+  */
   async loadSurveyResults(): Promise<void> {
     const currentSurvey = this.survey();
     if (!currentSurvey) return;
@@ -98,6 +120,6 @@ export class SurveyView implements OnInit {
     });
 
     this.results.set(calculatedResults);
-    console.log('Survey results:', this.results());
+    console.log('Survey results are calculated');
   }
 }

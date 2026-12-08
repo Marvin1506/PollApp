@@ -1,27 +1,29 @@
 import { Component } from '@angular/core';
-// FormGroup: Fasst mehrere Formularfelder zusammen.
-// FormArray: Erstellt eine dynamische Liste von Formularfeldern.
-// FormBuilder: Hilft uns dabei, FormGroups und FormArrays zu erstellen.
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Supabase } from '../../services/supabase';
 
 @Component({
-  // ReactiveFormsModule benötigen wir später, um unser HTML mit dem Formular zu verbinden.
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
 })
 
+/**
+ * Component for creating and publishing surveys.
+ * Manages dynamic questions, answer options, form validation,
+ * and saving survey data to Supabase.
+*/
 export class CreateSurvey {
 
-  // Hier speichern wir unser gesamtes Umfrageformular.
-  // FormGroup fasst alle Formularfelder zusammen.
+  /** Stores the complete survey form. */
   surveyForm: FormGroup;
 
-  // FormBuilder ist eine Angular-Hilfsklasse, mit der wir unser Formular erstellen.
-  // Wir erstellen unser Hauptformular (surveyForm).
+  /**
+   * Initializes the form and sets up the required validators
+   * for the survey name, first question, and first two answers.
+  */
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
       name: ["", Validators.required],
@@ -43,13 +45,19 @@ export class CreateSurvey {
     firstAnswers.at(1).updateValueAndValidity();
   }
 
-  // GETTER: Zugriff auf unser questions-FormArray. Helfer Funktion leichterer Zugriff auf question Array.
+  /**
+   * Provides access to the questions FormArray.
+  */
   get questions(): FormArray {
     return this.surveyForm.get("questions") as FormArray;
   }
 
+  /** Maximum number of questions allowed per survey. */
   maxQuestions: number = 6;
-  // Fügt eine neue Frage hinzu wenn der Benutzer auf "Weitere Frage hinzufügen" klickt.
+
+  /**
+   * Adds a new question to the form if the maximum limit has not been reached.
+  */
   addQuestion(): void {
     const currentQuestionCount = this.questions.length;
     if (currentQuestionCount >= this.maxQuestions) {
@@ -60,8 +68,10 @@ export class CreateSurvey {
     this.questions.push(newQuestion);
   }
 
-  // Erstellt eine neue Frage mit zwei Antwortmöglichkeiten
-  // Jede Frage bekommt ihre eigene FormGroup, dadurch können wir mehrere Fragen unabhängig voneinander verwalten.
+  /**
+   * Creates a new question with two initial answer options.
+   * Each question has its own FormGroup and can be managed independently.
+  */
   createQuestion(): FormGroup {
     return this.fb.group({
       questionText: [""],
@@ -73,15 +83,24 @@ export class CreateSurvey {
     });
   }
 
-  // Gibt uns das Antworten-FormArray einer bestimmten Frage zurück, questionIndex sagt uns, auf welche Frage wir zugreifen möchten.
+  /**
+   * Returns the answer options FormArray for a specific question.
+   * @param questionIndex Index of the question.
+  */
   getAnswers(questionIndex: number): FormArray {
     const question = this.questions.at(questionIndex) as FormGroup;
     const answers = question.get("answers") as FormArray;
     return answers;
   }
 
-  // Fügt einer bestimmten Frage eine weitere Antwort hinzu.
+  /** Maximum number of answer options allowed per question. */
   maxAnswers: number = 6;
+
+  /**
+   * Adds a new answer option to the specified question
+   * if the maximum limit has not been reached.
+   * @param questionIndex Index of the question.
+  */
   addAnswer(questionIndex: number): void {
     const answersArray = this.getAnswers(questionIndex);
     const currentAnswersCount = answersArray.length;
@@ -92,6 +111,12 @@ export class CreateSurvey {
     answersArray.push(newAnswer);
   }
 
+  /**
+   * Removes an answer option from a question.
+   * At least two answer options must remain.
+   * @param questionIndex Index of the question.
+   * @param answerIndex Index of the answer option.
+  */
   removeAnswer(questionIndex: number, answerIndex: number) {
     const answersArray = this.getAnswers(questionIndex);
     if (answersArray.length <= 2) {
@@ -100,6 +125,11 @@ export class CreateSurvey {
     answersArray.removeAt(answerIndex);
   }
 
+  /**
+   * Removes a question from the form.
+   * At least one question must remain.
+   * @param questionIndex Index of the question to remove.
+  */
   removeQuestion(questionIndex: number) {
     if (this.questions.length <= 1) {
       return;
@@ -107,26 +137,47 @@ export class CreateSurvey {
     this.questions.removeAt(questionIndex);
   }
 
+  /**
+   * Converts an answer index into a letter label (A, B, C, etc.).
+   * @param index Index of the answer option.
+  */
   getAnswerLabel(index: number): string {
     return String.fromCharCode(65 + index);
   }
 
+  /**
+   * Resets a specific form field.
+   * @param fieldName Name of the form field.
+  */
   clearField(fieldName: string): void {
     const formControl = this.surveyForm.get(fieldName);
     formControl?.reset("");
   }
 
+  /** Controls the visibility of the category dropdown. */
   isCategoryDropdownOpen: boolean = false;
+
+  /** Toggles the category dropdown. */
   toggleCategoryDropdown(): void {
     this.isCategoryDropdownOpen = !this.isCategoryDropdownOpen;
   }
 
+  /** Stores the currently selected survey category. */
   selectedCategory: string = 'Choose category';
+
+  /**
+   * Selects a category and closes the dropdown.
+   * @param category Selected category.
+  */
   selectCategory(category: string): void {
     this.selectedCategory = category;
     this.isCategoryDropdownOpen = false;
   }
 
+  /**
+   * Resets the survey form fields and category selection
+   * after a survey has been published.
+  */
   resetSurveyForm(): void {
     this.clearField('name');
     this.clearField('endDate');
@@ -136,7 +187,14 @@ export class CreateSurvey {
     this.isCategoryDropdownOpen = false;
   }
 
+  /** Controls whether the validation error message is displayed. */
   showValidationError = false;
+
+  /**
+   * Validates the survey form and marks all fields as touched
+   * if validation fails.
+   * @returns True if the form is valid, otherwise false.
+  */
   validateSurvey(): boolean {
     if (this.surveyForm.invalid) {
       this.surveyForm.markAllAsTouched();
@@ -147,44 +205,59 @@ export class CreateSurvey {
     return true;
   }
 
+  /** Controls the published survey success animation. */
   showPublishedAnimation = false;
+
+  /**
+   * Validates and saves the survey, its questions, and answer options
+   * to Supabase. Navigates back to the home page after successful saving.
+   * Complete description in function because of the complexity of the process.
+  */
   async saveSurvey(): Promise<void> {
     if (!this.validateSurvey()) {
       return;
     }
-    // Wir holen die Werte aus unserem Formular.
+    // Retrieve the values from the survey form.
     const formValue = this.surveyForm.value;
-    // Wir erstellen das Objekt, das Supabase speichern soll.
+
+    // Prepare the survey data for Supabase.
     const surveyData = {Name: formValue.name, Category: this.selectedCategory === 'Choose category' ? 'All surveys'
       : this.selectedCategory, Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
     };
+
     try {
-    // 1. Umfrage speichern und ihre ID zurückbekommen.
+    // 1. Save the survey and retrieve its generated ID.
     const savedSurvey = await this.supabaseService.createSurvey(surveyData);
-    // 2. Alle Fragen der Umfrage durchlaufen.
+
+    // 2. Loop through all questions in the form.
     for (const question of formValue.questions) {
-      // Wir erstellen das Objekt für die jeweilige Frage.
+
+      // Prepare the data for the current question.
       const questionData = {
         survey_id: savedSurvey.id,
         question_text: question.questionText,
         allow_multiple_answers: question.allowMultipleAnswers
       };
-      // 3. Frage speichern und ihre ID zurückbekommen.
+
+      // 3. Save the question and retrieve its generated ID.
       const savedQuestion = await this.supabaseService.createQuestion(questionData);
-      // 4. Antwortmöglichkeiten der aktuellen Frage vorbereiten.
+
+      // 4. Prepare the answer options and remove empty entries.
       const answerOptions = question.answers.filter((answer: string) => answer.trim() !== '').map((answer: string) => ({
         question_id: savedQuestion.id,
         option_text: answer.trim()
       }));
-      // 5. Antwortmöglichkeiten speichern.
+
+      // 5. Save the answer options if at least one exists.
       if (answerOptions.length > 0) {
         await this.supabaseService.createAnswerOptions(answerOptions);
       }
     }
     this.showPublishedAnimation = true;
-    // 6. Formular nach erfolgreichem Speichern zurücksetzen.
+
+    // 6. Reset the form after successful saving.
     this.resetSurveyForm();
-    console.log('Survey successfully saved:', savedSurvey);
+    console.log('Survey successfully saved:');
     setTimeout(() => {
       this.router.navigate(['/']);
     }, 5000);

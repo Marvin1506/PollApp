@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SurveyView } from './survey-view';
 
+/**
+ * Unit tests for the SurveyView component.
+*/
 describe('SurveyView', () => {
   let component: SurveyView;
   let fixture: ComponentFixture<SurveyView>;
@@ -15,6 +18,9 @@ describe('SurveyView', () => {
     await fixture.whenStable();
   });
 
+  /**
+   * Checks whether the SurveyView component is created successfully.
+  */
   it('should create', () => {
     expect(component).toBeTruthy();
   });

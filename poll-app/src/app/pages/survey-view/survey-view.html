@@ -1,4 +1,5 @@
 <main class="survey-view">
+    <!-- Header with navigation back to the home page and a button to create a new survey. -->
     <div class="survey-view__header">
         <svg routerLink="/" class="survey-view__header-icon" width="119" height="50" viewBox="0 0 119 50" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 4.70588C0 2.1069 1.79086 0 4 0H65C67.2091 0 69 2.1069 69 4.70588V35.2941C69 37.8931 67.2091 40 65 40H4C1.79086 40 0 37.8931 0 35.2941V4.70588Z" fill="#35273A"/>
@@ -18,7 +19,9 @@
     </div>
     
     <div class="survey-view__survey-result-div">
+        <!-- Displays the selected survey and its questions. -->
         <div class="survey-view__survey-container">
+            <!-- Displays the survey status, end date, category, title, and description. -->
             @if (survey(); as currentSurvey) {
                 <div class="survey-view__batch-flexbox-mobile">
                     <div class="survey-view__batch-flexbox">{{ currentSurvey.Status }}</div>
@@ -28,6 +31,7 @@
                         </svg>
                     </div>
                 </div>
+                <!-- Displays the survey end date, if available, and its category. -->
                 <div class="survey-view__enddate-category-flexbox">
                     @if (currentSurvey.EndsAt) {
                         <span class="survey-view__enddate-span">Ends on: {{ currentSurvey.EndsAt | date:'dd.MM.yyyy' }}</span>
@@ -37,13 +41,16 @@
                 <h1 class="survey-view__survey-headline">{{ currentSurvey.Name }}</h1>
                 <p class="survey-view__description">{{ currentSurvey.Description }}</p>
                 <div class="survey-view__question-container">
+                    <!-- Loops through all survey questions and displays their answer options. -->
                     @for (question of currentSurvey.Questions; track question.id; let i = $index) {
                         <div class="survey-view__question">
                             <h2 class="survey-view__first-question-headline">{{ i + 1 }}. {{ question.question_text }}</h2>
+                            <!-- Indicates when multiple answers can be selected for a question. -->
                             @if (question.allow_multiple_answers) {
                                 <span class="survey-view__multiple-answer-info-div">More than one answer possible</span>
                             }
                             <div class="survey-view__answer-container">
+                                <!-- Displays the available answers and handles checkbox or radio button selection. -->
                                 @for (answer of question.AnswerOptions; track answer.id; let j = $index) {
                                     <div class="survey-view__answer-div">
                                         <div class="survey-view__checkbox-flexbox">
@@ -71,6 +78,7 @@
                     @empty {
                         <p>No questions available.</p>
                     }
+                    <!-- Submits the selected answers. Separate buttons are provided for desktop and mobile layouts. -->
                     <div class="survey-view__complete-survey-button-div">
                         <button class="survey-view__complete-survey-button" (click)="submitSurvey()">Complete Survey</button>
                         <button class="survey-view__complete-survey-button-mobile" (click)="submitSurvey()">
@@ -81,14 +89,17 @@
                         </button>
                     </div>
                 </div>
+                <!-- Displays a loading message while the survey data is being retrieved. -->
             } @else {
                 <p>Loading survey...</p>
             }
         </div>
+        <!-- Displays the live survey results with percentages and progress bars. -->
         <div class="survey-view__result-container">
             <h1 class="survey-view__result-headline">Survey results
                 <span class="survey-view__result-headline-highlight">LIVE</span>
             </h1>
+            <!-- Loops through the survey results and displays the percentage for each answer option. -->
             @for (result of results(); track result.question_id; let i = $index) {
                 <div class="survey-view__result-solo-question-div">
                     <div class="survey-view__results-div">

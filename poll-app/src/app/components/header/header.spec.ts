@@ -15,6 +15,9 @@ describe('Header', () => {
     await fixture.whenStable();
   });
 
+  /**
+   * Checks whether the Header component is created successfully.
+  */
   it('should create', () => {
     expect(component).toBeTruthy();
   });

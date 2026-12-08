@@ -8,4 +8,9 @@ import { SurveyContent } from '../../components/survey-content/survey-content';
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
+
+/**
+ * Home page component.
+ * Displays the header and the survey content.
+*/
 export class Home {}

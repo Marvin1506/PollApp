@@ -15,6 +15,9 @@ describe('Home', () => {
     await fixture.whenStable();
   });
 
+  /**
+   * Checks whether the Home component is created successfully.
+  */
   it('should create', () => {
     expect(component).toBeTruthy();
   });

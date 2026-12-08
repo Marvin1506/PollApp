@@ -8,17 +8,31 @@ import { Supabase } from '../../services/supabase';
   styleUrl: './survey-content.scss',
   templateUrl: './survey-content.html',
 })
+
+/**
+ * Displays and manages the survey content on the home page.
+ * Loads surveys from Supabase and separates them into active,
+ * ending soon, and past surveys.
+*/
 export class SurveyContent implements OnInit {
 
+  // Signals storing the different survey collections.
   surveys = signal<any[]>([]);
   endingSoonSurveys = signal<any[]>([]);
   activeSurveys = signal<any[]>([]);
   pastSurveys = signal<any[]>([]);
+
+  // Signals controlling the category dropdown and selected category.
   isCategoryDropdownOpen = signal(false);
   selectedCategory = signal('All surveys');
 
+  // Stores the currently selected survey type.
   selectedSurveyType = signal<'active' | 'past'>('active');
   
+  /**
+   * Computes the surveys displayed based on the selected
+   * survey type and category.
+  */
   displayedSurveys = computed(() => {
     const surveys = this.selectedSurveyType() === 'active'? this.activeSurveys() : this.pastSurveys();
     const category = this.selectedCategory();
@@ -30,6 +44,13 @@ export class SurveyContent implements OnInit {
 
   constructor(private supabaseService: Supabase) {}
 
+  /**
+   * Loads all surveys from Supabase and separates them into
+   * ending soon, active, and past surveys based on their end dates.
+   * Selects the three active surveys with the nearest end dates.
+   * Selects surveys that are still active or have no end date.
+   * Selects expired surveys and sorts them by most recent end date.
+  */
   async ngOnInit(): Promise<void> {
     try {
       const surveys = await this.supabaseService.getSurveys();
@@ -57,6 +78,11 @@ export class SurveyContent implements OnInit {
     }
   }
 
+
+  /**
+   * Calculates the remaining days until a survey ends.
+   * Returns the deadline as a readable text.
+  */
   getDeadlineText(endDate: string): string {
     const now = new Date().getTime();
     const end = new Date(endDate).getTime();
@@ -68,6 +94,10 @@ export class SurveyContent implements OnInit {
     return `Ends in ${days} days`;
   }
 
+  /**
+   * Calculates how many days have passed since a survey ended.
+   * Returns the result as a readable text.
+  */
   getPastDateText(endDate: string): string {
     const now = new Date().getTime();
     const end = new Date(endDate).getTime();
@@ -80,14 +110,23 @@ export class SurveyContent implements OnInit {
     return `Ended ${days} days ago`;
   }
 
+  /**
+   * Changes the displayed survey type between active and past surveys.
+  */
   changeSurveyType(type: 'active' | 'past'): void {
     this.selectedSurveyType.set(type);
   }
 
+  /**
+   * Toggles the visibility of the category dropdown.
+  */
   toggleCategoryDropdown(): void {
     this.isCategoryDropdownOpen.update(value => !value);
   }
 
+  /**
+   * Updates the selected category and closes the dropdown.
+  */
   selectCategory(category: string): void {
     this.selectedCategory.set(category);
     this.isCategoryDropdownOpen.set(false);

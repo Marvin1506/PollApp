@@ -9,12 +9,18 @@ describe('App', () => {
       .compileComponents();
   });
 
+  /**
+   * Checks whether the App component is created successfully.
+  */
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
+  /**
+   * Checks whether the application title is rendered correctly.
+  */
   it('should render title', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
