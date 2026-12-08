@@ -39,8 +39,6 @@ export class SurveyView implements OnInit {
         const questionIds = surveyData.Questions.map((question: any) => question.id);
         const answerData = await this.supabaseService.getAnswersByQuestionIds(questionIds);
         this.answers.set(answerData);
-        console.log('Loaded survey:', this.survey());
-
       } catch (error) {
         console.error('Error loading survey:', error);
       }
@@ -82,12 +80,7 @@ export class SurveyView implements OnInit {
   async submitSurvey(): Promise<void> {
     const selectedAnswers = this.selectedAnswers();
     const answersToInsert = Object.entries(selectedAnswers)
-      .flatMap(([questionId, answers]) =>
-        answers.map(answerText => ({
-          question_id: Number(questionId),
-          answer_text: answerText
-        }))
-      );
+      .flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
       console.log('Survey successfully submitted!');
@@ -118,8 +111,6 @@ export class SurveyView implements OnInit {
       });
       return { question_id: question.id, question_text: question.question_text, totalAnswers, options};
     });
-
     this.results.set(calculatedResults);
-    console.log('Survey results are calculated');
   }
 }

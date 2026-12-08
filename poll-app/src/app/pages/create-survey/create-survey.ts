@@ -214,16 +214,12 @@ export class CreateSurvey {
    * Complete description in function because of the complexity of the process.
   */
   async saveSurvey(): Promise<void> {
-    if (!this.validateSurvey()) {
-      return;
-    }
+    if (!this.validateSurvey()) {return;}
     // Retrieve the values from the survey form.
     const formValue = this.surveyForm.value;
 
     // Prepare the survey data for Supabase.
-    const surveyData = {Name: formValue.name, Category: this.selectedCategory === 'Choose category' ? 'All surveys'
-      : this.selectedCategory, Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'
-    };
+    const surveyData = {Name: formValue.name, Category: this.selectedCategory === 'Choose category' ? 'All surveys': this.selectedCategory, Description: formValue.description,EndsAt: new Date(formValue.endDate).toISOString(), Status: 'Published'};
 
     try {
     // 1. Save the survey and retrieve its generated ID.
@@ -257,10 +253,7 @@ export class CreateSurvey {
 
     // 6. Reset the form after successful saving.
     this.resetSurveyForm();
-    console.log('Survey successfully saved:');
-    setTimeout(() => {
-      this.router.navigate(['/']);
-    }, 5000);
+    setTimeout(() => {this.router.navigate(['/']);}, 5000);
     } catch (error) {
       console.error('Error saving survey:', error);
     }
