@@ -254,6 +254,10 @@
         color: #FFFFFF;
         margin-bottom: 24px;
         margin-top: 0px;
+        text-overflow: ellipsis;
+        overflow-y: auto;
+        scrollbar-width: none;
+        white-space: normal;
     }
 
     &__deadline-batch-flexbox{
@@ -331,6 +335,10 @@
 
         &__event-headline{
             font-size: 24px;
+            text-overflow: ellipsis;
+            overflow-y: auto;
+            scrollbar-width: none;
+            white-space: normal;
         }
 
         &__deadline-batch{
