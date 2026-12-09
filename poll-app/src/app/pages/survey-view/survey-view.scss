@@ -355,6 +355,10 @@
         display: none;
     }
 
+    &__see-results-div{
+        display: none;
+    }
+
     @media screen and (max-width: 1200px)  {
         padding-bottom: 32px;
 
@@ -479,6 +483,33 @@
             margin-left: 6px;
             width: 42px;
             flex-shrink: 0;
+        }
+
+        &__see-results-div{
+            display: flex;
+            align-items: center;
+            margin-bottom: 29px;
+        }
+
+        &__see-results-headline{
+            @include mixins.mulish(18px, 700);
+            color: #35273A;
+            margin-top: 0px;
+            margin-bottom: 0px;
+            min-width: 115px;
+            max-width: 115px;
+        }
+
+        &__see-results-img{
+            height: 8px;
+            width: 15px;
+            margin-left: 8px;
+            rotate: 0deg;
+            transition: 300ms;
+
+            &.rotated {
+                transform: rotate(180deg);
+            }
         }
         
     }

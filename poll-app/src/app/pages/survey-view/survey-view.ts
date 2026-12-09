@@ -113,4 +113,10 @@ export class SurveyView implements OnInit {
     });
     this.results.set(calculatedResults);
   }
+
+  showResults = true;
+
+  toggleResults(): void {
+    this.showResults = !this.showResults;
+  }
 }

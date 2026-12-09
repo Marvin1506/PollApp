@@ -94,26 +94,34 @@
                 <p>Loading survey...</p>
             }
         </div>
-        <!-- Displays the live survey results with percentages and progress bars. -->
+        <!-- Toggles the visibility of the survey results. -->
         <div class="survey-view__result-container">
-            <h1 class="survey-view__result-headline">Survey results
-                <span class="survey-view__result-headline-highlight">LIVE</span>
-            </h1>
-            <!-- Loops through the survey results and displays the percentage for each answer option. -->
-            @for (result of results(); track result.question_id; let i = $index) {
-                <div class="survey-view__result-solo-question-div">
-                    <div class="survey-view__results-div">
-                        <h2 class="survey-view__result-question-headline">{{ i + 1 }}. {{ result.question_text }}</h2>
-                        @for (option of result.options; track option.answer_text; let j = $index) {
-                            <div class="survey-view__progress-percentage-div">
-                                <h2 class="survey-view__result-letter-headline">{{ getAnswerLabel(j) }}</h2>
-                                <div class="survey-view__progress-bar">
-                                    <div class="survey-view__progress-bar-yellow" [style.width.%]="option.percentage"></div>
-                                </div>
-                                <div class="survey-view__percentage">{{ option.percentage }}%</div>
+            <div class="survey-view__see-results-div" (click)="toggleResults()">
+                <h3 class="survey-view__see-results-headline"> {{ showResults ? 'Close results' : 'See results' }}</h3>
+                <img class="survey-view__see-results-img" src="./img/arrow_drop_down_results.png" [class.rotated]="!showResults">
+            </div>
+            @if(showResults){
+                <div class="survey-view__result-div-flexbox-container" [class.hidden]="!showResults">
+                    <h1 class="survey-view__result-headline">Survey results
+                        <span class="survey-view__result-headline-highlight">LIVE</span>
+                    </h1>
+                    <!-- Loops through the survey results and displays the percentage for each answer option. -->
+                    @for (result of results(); track result.question_id; let i = $index) {
+                        <div class="survey-view__result-solo-question-div">
+                            <div class="survey-view__results-div">
+                                <h2 class="survey-view__result-question-headline">{{ i + 1 }}. {{ result.question_text }}</h2>
+                                @for (option of result.options; track option.answer_text; let j = $index) {
+                                    <div class="survey-view__progress-percentage-div">
+                                        <h2 class="survey-view__result-letter-headline">{{ getAnswerLabel(j) }}</h2>
+                                        <div class="survey-view__progress-bar">
+                                            <div class="survey-view__progress-bar-yellow" [style.width.%]="option.percentage"></div>
+                                        </div>
+                                        <div class="survey-view__percentage">{{ option.percentage }}%</div>
+                                    </div>
+                                }
                             </div>
-                        }
-                    </div>
+                        </div>
+                    }
                 </div>
             }
         </div>
