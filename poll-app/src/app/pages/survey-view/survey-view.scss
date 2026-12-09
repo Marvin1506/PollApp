@@ -116,6 +116,13 @@
         letter-spacing: 0%;
         @include mixins.nerko(56px);
         color: #EE9236;
+        max-height: 208px;
+        max-width: 700px;
+        overflow-y: auto;
+        box-sizing: border-box;
+        scrollbar-width: none;
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 
     &__description{
@@ -371,6 +378,7 @@
 
         &__enddate-category-flexbox{
             padding-top: 16px;
+            padding-bottom: 16px;
         }
 
         &__close-button-div-mobile{

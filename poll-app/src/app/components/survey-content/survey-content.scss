@@ -24,9 +24,13 @@
     &__event-headline{
         margin-top: 8px;
         width: 220px;
-        height: 99px;
+        height: 95px;
         @include mixins.mulish(26px, 700);
         color: #35273A;
+        text-overflow: ellipsis;
+        overflow-y: auto;
+        scrollbar-width: none;
+        white-space: normal;
     }
 
     &__deadline-batch{
@@ -251,6 +255,7 @@
 
     &__event-headline-list{
         @include mixins.mulish(24px, 700);
+        height: 32px;
         color: #FFFFFF;
         margin-bottom: 24px;
         margin-top: 0px;
