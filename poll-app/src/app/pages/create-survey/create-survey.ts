@@ -26,10 +26,10 @@ export class CreateSurvey {
   */
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
-      name: ["", Validators.required],
+      name: ["", [Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
       endDate: [""],
       category: [""],
-      description:[""],
+      description:["", [Validators.maxLength(200), Validators.pattern(/\S/)]],
       questions: this.fb.array([]),
     });
     this.addQuestion();
@@ -74,11 +74,11 @@ export class CreateSurvey {
   */
   createQuestion(): FormGroup {
     return this.fb.group({
-      questionText: [""],
+      questionText: ["",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
       allowMultipleAnswers: [false],
       answers: this.fb.array([
-        this.fb.control(""),
-        this.fb.control(""),
+        this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]),
+        this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]),
       ])
     });
   }
@@ -107,32 +107,38 @@ export class CreateSurvey {
     if (currentAnswersCount >= this.maxAnswers) {
       return;
     }
-    const newAnswer = this.fb.control("");
+    const newAnswer = this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]);
     answersArray.push(newAnswer);
   }
 
   /**
-   * Removes an answer option from a question.
-   * At least two answer options must remain.
+   * Clears the first two answer options or removes additional options.
+   * At least two answer options must remain per question.
    * @param questionIndex Index of the question.
    * @param answerIndex Index of the answer option.
   */
-  removeAnswer(questionIndex: number, answerIndex: number) {
+  removeAnswer(questionIndex: number, answerIndex: number): void {
     const answersArray = this.getAnswers(questionIndex);
-    if (answersArray.length <= 2) {
-      return;
+    if (answerIndex < 2) {
+        answersArray.at(answerIndex).reset('');
+        return;
     }
     answersArray.removeAt(answerIndex);
   }
 
   /**
-   * Removes a question from the form.
-   * At least one question must remain.
-   * @param questionIndex Index of the question to remove.
+   * Clears the first question or removes any additional question.
+   * At least one question must remain in the form.
+   * @param questionIndex Index of the question.
   */
-  removeQuestion(questionIndex: number) {
+  removeQuestion(questionIndex: number): void {
+    if (questionIndex === 0) {
+        const firstQuestion = this.questions.at(0) as FormGroup;
+        firstQuestion.get('questionText')?.reset('');
+        return;
+    }
     if (this.questions.length <= 1) {
-      return;
+        return;
     }
     this.questions.removeAt(questionIndex);
   }
