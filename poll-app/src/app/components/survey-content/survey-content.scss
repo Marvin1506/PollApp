@@ -6,7 +6,7 @@
     max-width: 1230px;
     margin: 0 auto;
     box-sizing: border-box;
-    padding-bottom: 31px;
+    padding-bottom: 180px;
 
     &__ending-soon-headline{
         @include mixins.mulish(32px, 500);
@@ -292,6 +292,13 @@
         color: #FFFFFF;
     }
 
+    @media screen and (max-width: 1235px) {
+        &__dropdown-icon-category-div{
+            padding-right: 12px;
+            padding-left: 12px;
+        }
+    }
+
     @media screen and (max-width: 1200px) {
         align-items: center;
 
@@ -365,6 +372,8 @@
 
         &__dropdown-icon-category-div{
             margin-top: 48px;
+            padding-left: 8px;
+            padding-right: 8px;
         }
 
         &__dropdown{

@@ -77,10 +77,43 @@
         display: none;
     }
 
+    &__flexbox-text-button-img-div{
+        max-width: 830px;
+    }
+
+    &__header-images-div{
+        margin-left: 40px;
+        position: relative;
+
+        &:hover {
+        .header-home__header-image {
+            opacity: 0;
+        }
+
+        .header-home__header-image-hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+    }
+    }
+
     &__header-image{
+        top: 0px;
+        left: 0px;
+        position: absolute;
         width: 420px;
         height: 420px;
-        margin-left: 40px;
+        transition: 300ms;
+    }
+
+    &__header-image-hover{
+        top: 0px;
+        left: 0px;
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        opacity: 0;
+        transition: 300ms;
     }
 
     &__header-image-mobile{
@@ -96,6 +129,34 @@
     &__surveys-headline{
         @include mixins.nerko(72px);
         color: #FFB770;
+    }
+
+    @media screen and (max-width: 1350px){
+        &__header-images-div{
+            margin-left: 0px;
+        }
+        
+        &__header-image{
+            width: 360px;
+            height: 360px;
+        }
+
+        &__header-image-hover{
+            width: 360px;
+            height: 360px;
+        }
+    }
+
+    @media screen and (max-width: 1250px){
+        &__header-image{
+            width: 310px;
+            height: 310px;
+        }
+
+        &__header-image-hover{
+            width: 310px;
+            height: 310px;
+        }
     }
 
     @media screen and (max-width: 1200px){
@@ -126,6 +187,10 @@
             line-height: 50px;
             width: 100%;
             text-align: center;
+        }
+
+        &__header-images-div{
+            display: none;
         }
 
         &__header-image{
