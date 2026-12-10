@@ -72,23 +72,44 @@ export class SurveyView implements OnInit {
     }
   }
 
+  /** Tracks whether the current user has successfully submitted the survey. */
+  hasSubmittedVote = signal(false);
 
   /**
    * Collects the selected answers and submits them to Supabase.
    * Reloads the survey results after successful submission.
   */
   async submitSurvey(): Promise<void> {
+    if (!this.validateAnswers()) return;
     const selectedAnswers = this.selectedAnswers();
     const answersToInsert = Object.entries(selectedAnswers)
       .flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
-      console.log('Survey successfully submitted!');
+      this.hasSubmittedVote.set(true);
       await this.loadSurveyResults();
     } catch (error) {
       console.error('Error submitting survey:', error);
     }
   }
+
+  /** Controls the visibility of the submission validation message. */
+  showValidationError = false;
+
+  /**
+   * Checks whether at least one answer has been selected for every question.
+   * @returns True if all questions have been answered, otherwise false.
+  */
+  validateAnswers(): boolean {
+    const selectedAnswers = this.selectedAnswers();
+    const allQuestionsAnswered = this.survey()?.Questions.every(
+      (question: any) => (selectedAnswers[question.id]?.length ?? 0) > 0
+    );
+
+    this.showValidationError = !allQuestionsAnswered;
+    return !!allQuestionsAnswered;
+  }
+
 
   /**
    * Loads all submitted answers and calculates the answer count
@@ -118,5 +139,13 @@ export class SurveyView implements OnInit {
 
   toggleResults(): void {
     this.showResults = !this.showResults;
+  }
+
+  /**
+   * Checks whether a specific question has no selected answer.
+  */
+  isQuestionInvalid(questionId: number): boolean {
+    return this.showValidationError &&
+    (this.selectedAnswers()[questionId]?.length ?? 0) === 0;
   }
 }
