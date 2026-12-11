@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Supabase } from '../../services/supabase';
 import { DatePipe } from '@angular/common';
@@ -76,20 +76,26 @@ export class SurveyView implements OnInit {
   hasSubmittedVote = signal(false);
 
   /**
+   * Tracks whether the survey submission is currently being processed.
+  */
+  isSubmitting = signal(false);
+
+  /**
    * Collects the selected answers and submits them to Supabase.
    * Reloads the survey results after successful submission.
   */
   async submitSurvey(): Promise<void> {
     if (!this.validateAnswers()) return;
     const selectedAnswers = this.selectedAnswers();
-    const answersToInsert = Object.entries(selectedAnswers)
-      .flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
+    const answersToInsert = Object.entries(selectedAnswers).flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
       this.hasSubmittedVote.set(true);
       await this.loadSurveyResults();
     } catch (error) {
       console.error('Error submitting survey:', error);
+    } finally {
+      this.isSubmitting.set(false);
     }
   }
 
@@ -148,4 +154,30 @@ export class SurveyView implements OnInit {
     return this.showValidationError &&
     (this.selectedAnswers()[questionId]?.length ?? 0) === 0;
   }
+
+  /**
+   * Checks whether at least one answer has been selected.
+  */
+  hasAnySelectedAnswers = computed(() =>
+    Object.values(this.selectedAnswers()).some(answers => answers.length > 0)
+  );
+
+  /**
+    * Calculates the live results by adding local selections to the saved results.
+  */
+  liveResults = computed(() => {
+    const selectedAnswers = this.hasSubmittedVote()? {}: this.selectedAnswers();
+    return this.results().map(result => {
+      const options = result.options.map((option: any) => {
+        const localCount = selectedAnswers[result.question_id]?.filter(answer => answer === option.answer_text).length ?? 0;
+        return {...option,count: option.count + localCount};
+      });
+
+      const totalAnswers = options.reduce((total: number, option: any) => total + option.count,0);
+
+      return {...result,totalAnswers,options: options.map((option: any) => ({...option,percentage: totalAnswers > 0
+        ? Math.round((option.count / totalAnswers) * 100): 0}))
+      };
+    });
+  });
 }
