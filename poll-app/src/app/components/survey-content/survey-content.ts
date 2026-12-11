@@ -1,5 +1,5 @@
 import { RouterLink } from '@angular/router';
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, HostListener } from '@angular/core';
 import { Supabase } from '../../services/supabase';
 
 @Component({
@@ -122,6 +122,17 @@ export class SurveyContent implements OnInit {
   */
   toggleCategoryDropdown(): void {
     this.isCategoryDropdownOpen.update(value => !value);
+  }
+
+  /**
+    * Closes the category dropdown when clicking outside of it.
+  */
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.survey-content__dropdown-icon-category-div')) {
+      this.isCategoryDropdownOpen.set(false);
+    }
   }
 
   /**
