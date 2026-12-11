@@ -1,5 +1,5 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { Supabase } from '../../services/supabase';
 import { DatePipe } from '@angular/common';
 
@@ -22,7 +22,7 @@ export class SurveyView implements OnInit {
   selectedAnswers = signal<Record<number, string[]>>({});
   results = signal<any[]>([]);
 
-  constructor(private route: ActivatedRoute, private supabaseService: Supabase) {}
+  constructor(private route: ActivatedRoute, private supabaseService: Supabase, private router: Router,) {}
 
   /**
    * Retrieves the survey ID from the route parameters.
@@ -96,6 +96,7 @@ export class SurveyView implements OnInit {
       console.error('Error submitting survey:', error);
     } finally {
       this.isSubmitting.set(false);
+      setTimeout(() => {this.router.navigate(['/']);}, 3000);
     }
   }
 
