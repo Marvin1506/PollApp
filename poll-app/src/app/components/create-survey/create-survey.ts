@@ -1,10 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { Router} from '@angular/router';
 import { Supabase } from '../../services/supabase';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule],
   selector: 'app-create-survey',
   styleUrl: './create-survey.scss',
   templateUrl: './create-survey.html',
@@ -44,6 +44,9 @@ export class CreateSurvey {
     firstAnswers.at(0).updateValueAndValidity();
     firstAnswers.at(1).updateValueAndValidity();
   }
+
+  /** Emits an event when the survey creation view should close. */
+  @Output() close = new EventEmitter<void>();
 
   /**
    * Provides access to the questions FormArray.
@@ -242,7 +245,7 @@ export class CreateSurvey {
       await this.saveSurveyQuestions(formValue.questions, savedSurvey.id);
       this.showPublishedAnimation = true;
       this.resetSurveyForm();
-      setTimeout(() => {this.router.navigate(['/']);}, 5000);
+      setTimeout(() => {this.close.emit();}, 5000);
 
     } catch (error) {
       console.error('Error saving survey:', error);

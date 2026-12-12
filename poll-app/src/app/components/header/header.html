@@ -8,7 +8,7 @@
             <h1 class="header-home__feedback-headline">Collect Feedback, Unlock Ideas</h1>
             <img class="header-home__header-image-mobile" src="./img/header_image_mobile.png">
             <p class="header-home__feedback-description">Create and share surveys in minutes - from team events to workplace culture. Collect opinions, engage your audience, and turn feedback into action.</p>
-            <button class="header-home__button" routerLink="/create-survey">
+            <button class="header-home__button" (click)="createSurvey.emit()">
                 <p class="header-home__button-text">New Survey</p>
                 <img class="header-home__button-icon" src="./img/add_circle.png" alt="Plus Icon">
             </button>

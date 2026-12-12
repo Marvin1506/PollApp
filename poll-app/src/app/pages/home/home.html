@@ -1,3 +1,11 @@
 <!-- Displays the header and the main survey content on the home page. -->
-<app-header></app-header>
-<app-survey-content></app-survey-content>
+<div [class.create-survey-background]="showCreateSurvey">
+    @if (showCreateSurvey) {
+        <!-- Displays the survey creation component. -->
+        <app-create-survey (close)="closeCreateSurvey()"></app-create-survey>
+    } @else {
+        <!-- Displays the home page content. -->
+        <app-header (createSurvey)="openCreateSurvey()"></app-header>
+        <app-survey-content></app-survey-content>
+    }
+</div>

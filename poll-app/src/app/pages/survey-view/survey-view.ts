@@ -1,10 +1,11 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
+import { CreateSurvey } from '../../components/create-survey/create-survey';
 import { Supabase } from '../../services/supabase';
 import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [RouterLink, DatePipe],
+  imports: [RouterLink, DatePipe, CreateSurvey],
   selector: 'app-survey-view',
   styleUrl: './survey-view.scss',
   templateUrl: './survey-view.html',
@@ -21,6 +22,25 @@ export class SurveyView implements OnInit {
   answers = signal<any[]>([]);
   selectedAnswers = signal<Record<number, string[]>>({});
   results = signal<any[]>([]);
+
+  /**
+   * Controls whether the survey creation component is visible.
+  */
+  showCreateSurvey = signal(false);
+
+  /**
+   * Opens the survey creation component.
+  */
+  openCreateSurvey(): void {
+    this.showCreateSurvey.set(true);
+  }
+
+  /**
+   * Closes the survey creation component.
+  */
+  closeCreateSurvey(): void {
+    this.showCreateSurvey.set(false);
+  }
 
   constructor(private route: ActivatedRoute, private supabaseService: Supabase, private router: Router,) {}
 

@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
-  imports: [RouterLink],
+  imports: [],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
@@ -12,4 +11,7 @@ import { RouterLink } from '@angular/router';
  * Header component.
  * Provides the application navigation using Angular RouterLink.
 */
-export class Header {}
+export class Header {
+  /** Emits an event when the user wants to create a survey. */
+  @Output() createSurvey = new EventEmitter<void>();
+}
