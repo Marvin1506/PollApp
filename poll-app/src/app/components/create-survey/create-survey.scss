@@ -129,6 +129,10 @@ body{
         margin-top: 0px;
     }
 
+    &__name-div{
+        position: relative;
+    }
+
     &__name-input-flexbox{
         display: flex;
         align-items: center;
@@ -166,7 +170,7 @@ body{
         justify-content: space-between;
         align-items: center;
         max-width: 493px;
-        margin-top: 8px;
+        margin-top: 18px;
     }
 
     &__enddate-headline{
@@ -433,7 +437,8 @@ body{
     &__question-element-flexbox{
         display: flex;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: 22px;
+        position: relative;
     }
 
     &__question-element-headline{
@@ -639,6 +644,26 @@ body{
         bottom: 42px;
     }
 
+    &__field-error {
+        @include mixins.mulish(16px, 700px);
+        color: #e53935;
+        font-size: 16px;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        position: absolute;
+    }
+
+    &__field-error-answers {
+        @include mixins.mulish(16px, 700px);
+        color: #e53935;
+        font-size: 16px;
+        margin-top: 0px;
+        margin-bottom: 0px;
+        position: absolute;
+        left: 0px;
+        top: 60px;
+    }
+
     @media screen and (max-width: 1200px) {
         align-items: unset;
         width: 100%;
@@ -743,6 +768,7 @@ body{
 
         &__category-arrow-flexbox-mobile{
             display: flex;
+            margin-top: 18px;
         }
 
         &__enddate-category-flexbox{
@@ -787,6 +813,7 @@ body{
             align-items: center;
             width: 100%;
             margin-bottom: 4px;
+            margin-top: 10px;
         }
 
         &__question-element-input{
@@ -851,28 +878,89 @@ body{
         }
 
         &__is-published-container{
-        @include mixins.nerko(24px);
-        position: absolute;
-        top: -30px;
-        width: 307px;
-        height: 135px;
-        border-top-left-radius: 5px;
-        border-top-right-radius: 50px;
-        border-bottom-right-radius: 5px;
-        border-bottom-left-radius: 5px;
-        opacity: 1;
-        color: #35273A;
-        background-color: #FEE9D4;
+            @include mixins.nerko(24px);
+            position: absolute;
+            top: -30px;
+            width: 307px;
+            height: 135px;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 50px;
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+            opacity: 1;
+            color: #35273A;
+            background-color: #FEE9D4;
 
-        &.fly-in {
-            display: block;
-            animation: fly-in-right 0.6s ease-out forwards;
+            &.fly-in {
+                display: block;
+                animation: fly-in-right 0.6s ease-out forwards;
+            }
+
+            &__error-message{
+                bottom: 60px;
+            }
         }
 
-        &__error-message{
-            bottom: 60px;
+        &__field-error-answers {
+            @include mixins.mulish(16px, 700px);
+            color: #e53935;
+            font-size: 16px;
+            margin-top: 0px;
+            margin-bottom: 0px;
+            position: absolute;
+            left: 0px;
+            top: 102px;
         }
     }
+
+    @media screen and (max-width: 500px){
+        &__cancel-button-mobile{
+            margin-right: 20px;
+        }
+
+        &__survey-name-headline{
+            font-size: 16px;
+        }
+
+        &__category-headline{
+            font-size: 16px;
+        }
+
+        &__enddate-headline{
+            font-size: 16px;
+        }
+
+        &__description-headline{
+            font-size: 16px;
+        }
+
+        &__question-headline{
+            font-size: 16px;
+        }
+
+        &__answers-headline{
+            font-size: 16px;
+        }
+
+        &__survey-container{
+            padding: 40px 10px;
+        }
+
+        &__survey-template{
+            padding: 40px 12px;
+        }
+
+        &__allow-multiple-answers-label{
+            margin-left: 1px;
+        }
+
+        &__add-answer-flexbox{
+            margin-left: 15px;
+        }
+
+        &__add-answer-headline{
+            font-size: 17px;
+        }
     }
 }
 
@@ -881,5 +969,5 @@ body{
 }
 
 .input-error {
-  border: 4px solid #e53935 !important;
+  border: 3px solid #e53935 !important;
 }
