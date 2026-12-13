@@ -391,6 +391,11 @@
         }
     }
 
+    &__loading-p-tag{
+        @include mixins.mulish(16px, 700);
+        color: #35273A;
+    }
+
     @media screen and (max-width: 1200px)  {
         padding-bottom: 32px;
 

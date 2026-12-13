@@ -27,7 +27,7 @@ export class CreateSurvey {
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
-      endDate: [""],
+      endDate: [this.getTomorrowDate()],
       category: [""],
       description:["", [Validators.maxLength(200), Validators.pattern(/\S/)]],
       questions: this.fb.array([]),
@@ -184,12 +184,26 @@ export class CreateSurvey {
   }
 
   /**
+   * Returns tomorrow's date in YYYY-MM-DD format for the date input.
+  */
+  getTomorrowDate(): string {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const year = tomorrow.getFullYear();
+    const month = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const day = String(tomorrow.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  /**
    * Resets the survey form fields and category selection
    * after a survey has been published.
   */
   resetSurveyForm(): void {
     this.clearField('name');
-    this.clearField('endDate');
+    this.surveyForm.get('endDate')?.setValue(this.getTomorrowDate());
     this.clearField('description');
 
     this.selectedCategory = 'Choose category';

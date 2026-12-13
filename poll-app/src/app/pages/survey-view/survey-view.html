@@ -77,14 +77,14 @@
                                         </div>
                                     }
                                     @empty {
-                                        <p>No answer options available.</p>
+                                        <p class="survey-view__validation-error-question">No answer options available.</p>
                                     }
 
                                 </div>
                             </div>
                         }
                         @empty {
-                            <p>No questions available.</p>
+                            <p class="survey-view__validation-error-question">No questions available.</p>
                         }
                         <!-- Submits the selected answers. Separate buttons are provided for desktop and mobile layouts. -->
                         <div class="survey-view__complete-survey-button-div">
@@ -104,7 +104,7 @@
                     </div>
                     <!-- Displays a loading message while the survey data is being retrieved. -->
                 } @else {
-                    <p>Loading survey...</p>
+                    <p class="survey-view__loading-p-tag">Loading survey...</p>
                 }
             </div>
             <!-- Toggles the visibility of the survey results. -->
