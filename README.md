@@ -32,6 +32,9 @@ The project demonstrates modern Angular development, component-based architectur
 - Angular Reactive Forms
 - Angular Signals
 - Angular Router
+- PostgreSQL (SQL)
+- Row Level Security (RLS)
+- Supabase SQL Editor
 
 ## What I Learned
 
