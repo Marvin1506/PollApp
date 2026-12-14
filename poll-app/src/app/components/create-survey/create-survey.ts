@@ -259,7 +259,7 @@ export class CreateSurvey {
       await this.saveSurveyQuestions(formValue.questions, savedSurvey.id);
       this.showPublishedAnimation = true;
       this.resetSurveyForm();
-      setTimeout(() => {this.close.emit();}, 5000);
+      //setTimeout(() => {this.close.emit();}, 5000);
 
     } catch (error) {
       console.error('Error saving survey:', error);
