@@ -28,7 +28,7 @@ export class CreateSurvey {
     this.surveyForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
       endDate: [""],
-      category: [""],
+      category: ["", Validators.required],
       description:["", [Validators.maxLength(200), Validators.pattern(/\S/)]],
       questions: this.fb.array([]),
     });
@@ -180,6 +180,7 @@ export class CreateSurvey {
   */
   selectCategory(category: string): void {
     this.selectedCategory = category;
+    this.surveyForm.get('category')?.setValue(category);
     this.isCategoryDropdownOpen = false;
   }
 
@@ -252,8 +253,7 @@ export class CreateSurvey {
     if (!this.validateSurvey()) {return;}
 
     const formValue = this.surveyForm.value;
-    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory,
-    Description: formValue.description,EndsAt: new Date(formValue.endDate || this.getTomorrowDate()).toISOString(), Status: 'Published'};
+    const surveyData = {Name: formValue.name, Category: formValue.category, Description: formValue.description,EndsAt: new Date(formValue.endDate || this.getTomorrowDate()).toISOString(), Status: 'Published'};
 
     try {
       const savedSurvey = await this.supabaseService.createSurvey(surveyData);

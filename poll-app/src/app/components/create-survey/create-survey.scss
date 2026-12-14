@@ -264,6 +264,7 @@ body{
         padding-left: 4px;
         gap: 4px;
         border-radius: 6px;
+        z-index: 6;
     }
 
     &__list-element{
@@ -437,7 +438,7 @@ body{
     &__question-element-flexbox{
         display: flex;
         align-items: center;
-        margin-bottom: 22px;
+        margin-bottom: 26px;
         position: relative;
     }
 
@@ -584,6 +585,7 @@ body{
         display: none;
         z-index: 3;
         top: -70px;
+        right: -357px;
         width: 357px;
         height: 169px;
         border-top-left-radius: 5px;
@@ -616,12 +618,12 @@ body{
 
     @keyframes fly-in-right {
         from {
-            transform: translateX(calc(100vw));
-            opacity: 1;
+            right: -357px;
+            opacity: 0;
         }
 
         to {
-            transform: translateX(0);
+            right: 0;
             opacity: 1;
         }
     }
@@ -648,8 +650,7 @@ body{
     &__field-error {
         @include mixins.mulish(16px, 700px);
         color: #e53935;
-        font-size: 16px;
-        margin-top: 0px;
+        margin-top: 2px;
         margin-bottom: 0px;
         position: absolute;
     }
@@ -657,12 +658,31 @@ body{
     &__field-error-answers {
         @include mixins.mulish(16px, 700px);
         color: #e53935;
-        font-size: 16px;
         margin-top: 0px;
         margin-bottom: 0px;
         position: absolute;
         left: 0px;
-        top: 60px;
+        top: 55px;
+    }
+
+    &__error-message-category{
+        @include mixins.mulish(15px, 700px);
+        position: absolute;
+        font-weight: 600;
+        top: 35px;
+        color: #e53935;
+        margin-top: 0px;
+        margin-bottom: 0px;
+    }
+
+    &__error-message-category-mobile{
+        @include mixins.mulish(15px, 700px);
+        position: absolute;
+        font-weight: 600;
+        top: 28px;
+        color: #e53935;
+        margin-top: 0px;
+        margin-bottom: 0px;
     }
 
     @media screen and (max-width: 1200px) {
@@ -878,11 +898,24 @@ body{
             margin-right: 0px;
         }
 
+        @keyframes fly-in-right-mobile {
+            from {
+                right: -307px;
+                opacity: 0;
+            }
+
+            to {
+                right: calc(50% - 153.5px);
+                opacity: 1;
+            }
+        }
+
         &__is-published-container{
             @include mixins.nerko(24px);
             position: absolute;
             top: -30px;
             width: 307px;
+            right: -307px;
             height: 135px;
             border-top-left-radius: 5px;
             border-top-right-radius: 50px;
@@ -894,7 +927,7 @@ body{
 
             &.fly-in {
                 display: block;
-                animation: fly-in-right 0.6s ease-out forwards;
+                animation: fly-in-right-mobile 0.6s ease-out forwards;
             }
 
             &__error-message{
@@ -970,5 +1003,6 @@ body{
 }
 
 .input-error {
-  border: 3px solid #e53935 !important;
+    outline: 2px solid red;
+    outline-offset: -2px;
 }

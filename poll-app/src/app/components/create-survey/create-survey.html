@@ -68,6 +68,9 @@
                                     <li class="create-survey__list-element" (click)="selectCategory('Lifestyle & Preferences'); $event.stopPropagation()">Lifestyle & Preferences</li>
                                     <li class="create-survey__list-element" (click)="selectCategory('Technology & Innovation'); $event.stopPropagation()">Technology & Innovation</li>
                                 </ul>
+                                @if (showValidationError && selectedCategory === 'Choose category') {
+                                    <p class="create-survey__error-message-category-mobile">* Please select a category.</p>
+                                }
                             </div>
                             <!-- Optional end date input and category dropdown for desktop layouts. -->
                             <div class="create-survey__enddate-div">
@@ -90,6 +93,9 @@
                                             <li class="create-survey__list-element" (click)="selectCategory('Lifestyle & Preferences'); $event.stopPropagation()">Lifestyle & Preferences</li>
                                             <li class="create-survey__list-element" (click)="selectCategory('Technology & Innovation'); $event.stopPropagation()">Technology & Innovation</li>
                                         </ul>
+                                        @if (showValidationError && selectedCategory === 'Choose category') {
+                                            <p class="create-survey__error-message-category">* Please select a category.</p>
+                                        }
                                     </div>
                                 </div>
                                 <div class="create-survey__enddate-input-flexbox">
