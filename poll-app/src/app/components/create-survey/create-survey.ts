@@ -27,7 +27,7 @@ export class CreateSurvey {
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
       name: ["", [Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
-      endDate: [this.getTomorrowDate()],
+      endDate: [""],
       category: [""],
       description:["", [Validators.maxLength(200), Validators.pattern(/\S/)]],
       questions: this.fb.array([]),
@@ -203,7 +203,7 @@ export class CreateSurvey {
   */
   resetSurveyForm(): void {
     this.clearField('name');
-    this.surveyForm.get('endDate')?.setValue(this.getTomorrowDate());
+    this.clearField('endDate');
     this.clearField('description');
 
     this.selectedCategory = 'Choose category';
@@ -252,7 +252,8 @@ export class CreateSurvey {
     if (!this.validateSurvey()) {return;}
 
     const formValue = this.surveyForm.value;
-    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory, Description: formValue.description, EndsAt: formValue.endDate? new Date(formValue.endDate).toISOString(): null, Status: 'Published'};
+    const surveyData = {Name: formValue.name,Category: this.selectedCategory === 'Choose category'? 'All surveys': this.selectedCategory,
+    Description: formValue.description,EndsAt: new Date(formValue.endDate || this.getTomorrowDate()).toISOString(), Status: 'Published'};
 
     try {
       const savedSurvey = await this.supabaseService.createSurvey(surveyData);
