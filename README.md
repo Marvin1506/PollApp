@@ -52,6 +52,9 @@ This project helped me strengthen my skills in:
 - Working with Angular routing and component communication
 - Building interactive, data-driven user interfaces
 - Structuring and maintaining larger frontend projects
+- Writing SQL queries and defining database policies
+- Implementing Row Level Security (RLS) in Supabase
+- Managing database access permissions for anonymous and authenticated users
 
 ## Live Demo
 https://marvin-mutwil.developerakademie.net/A-Developer-Akademie-Projekte/poll-app/
