@@ -24,6 +24,25 @@ export class SurveyView implements OnInit {
   results = signal<any[]>([]);
 
   /**
+   * Determines whether the survey has expired or been closed.
+  */
+  isPastSurvey = computed(() => {
+    const currentSurvey = this.survey();
+
+    if (!currentSurvey) return false;
+    if (currentSurvey.Status !== 'Published') return true;
+    if (!currentSurvey.EndsAt) return false;
+
+    const endDate = new Date(currentSurvey.EndsAt);
+    const today = new Date();
+
+    endDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    return endDate < today;
+  });
+
+  /**
    * Controls whether the survey creation component is visible.
   */
   showCreateSurvey = signal(false);
