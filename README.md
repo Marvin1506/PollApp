@@ -1,39 +1,59 @@
-Poll App
+# PollApp – Survey & Polling Platform
 
-A modern and responsive web application for creating, managing, and participating in online surveys. Users can create custom polls, add multiple questions and answer options, and share their surveys with others.
+PollApp is a web-based survey and polling application developed with Angular, TypeScript, and Supabase.
 
-The application provides an intuitive interface for collecting opinions and making the survey experience simple and accessible.
+The application enables users to create, manage, and publish custom surveys with dynamic questions and answer options. Participants can submit their votes, interact with different question types, and explore survey results through automatically calculated statistics and visual result previews.
 
-Features
+The project demonstrates modern Angular development, component-based architecture, reactive form handling, state management, and integration of a cloud-based backend with a relational database.
 
-Create Surveys: Create personalized surveys with a title, category, description, and optional end date.
+## Features
 
-Dynamic Questions: Add multiple questions to each survey.
+- 📊 Create, manage, and publish custom surveys
+- Dynamic question and answer option management
+- Support for single-choice and multiple-choice questions
+- Custom survey categories and descriptions
+- Optional survey expiration dates
+- Interactive survey participation and voting
+- Live result previews based on selected answers
+- Automatic calculation of voting results and percentages
+- Visual presentation of survey statistics
+- Reactive form validation and error handling
+- Persistent data storage and retrieval using Supabase
 
-Custom Answer Options: Define individual answer options for every question.
+## Technologies Used
 
-Multiple Selection: Allow participants to select one or multiple answers, depending on the question settings.
+- Angular
+- TypeScript
+- JavaScript (ES6+)
+- HTML5
+- SCSS
+- Supabase
+- PostgreSQL
+- Angular Reactive Forms
+- Angular Signals
+- Angular Router
 
-Survey Management: Store and retrieve surveys from a Supabase database.
+## What I Learned
 
-Responsive Design: Optimized for desktop and mobile devices.
+This project helped me strengthen my skills in:
 
-Form Validation: Ensure required fields are completed before publishing a survey.
+- Building modern web applications with Angular and TypeScript
+- Developing reusable components and maintaining a structured application architecture
+- Managing dynamic forms using FormGroups and FormArrays
+- Implementing reactive state management with Angular Signals
+- Creating and integrating Angular services
+- Connecting frontend applications to a Supabase backend
+- Working with relational databases and asynchronous CRUD operations
+- Managing data relationships between surveys, questions, answer options, and submitted votes
+- Implementing form validation and error handling
+- Working with Angular routing and component communication
+- Building interactive, data-driven user interfaces
+- Structuring and maintaining larger frontend projects
 
-Technologies
+## Live Demo
+https://marvin-mutwil.developerakademie.net/A-Developer-Akademie-Projekte/poll-app/
 
-Angular
+## Preview
 
-TypeScript
+<img width="2514" height="1308" alt="Poll-App-Home" src="https://github.com/user-attachments/assets/768bc5d2-1de2-42e8-bd9e-e54614f798e9" />
 
-SCSS
-
-HTML5
-
-Supabase
-
-RxJS
-
-Project Goal
-
-The goal of this project was to build a full-stack survey application using Angular and Supabase. It focuses on dynamic form handling, database integration, component-based architecture, and responsive user interface development.
