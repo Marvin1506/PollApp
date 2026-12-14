@@ -123,7 +123,7 @@
                             <span class="survey-view__result-headline-highlight">LIVE</span>
                         </h1>
                         <!-- Shows results or the select answer info. -->
-                        @if (!hasAnySelectedAnswers() && !hasSubmittedVote()) {
+                        @if (!isPastSurvey() && !hasAnySelectedAnswers() && !hasSubmittedVote()) {
                             <h3 class="survey-view__result-sub-headline">
                                 Select an answer to see the live results.
                             </h3>

@@ -39,7 +39,7 @@ export class SurveyView implements OnInit {
     endDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
 
-    return endDate < today;
+    return endDate <= today;
   });
 
   /**
