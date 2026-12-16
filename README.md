@@ -57,7 +57,7 @@ This project helped me strengthen my skills in:
 - Managing database access permissions for anonymous and authenticated users
 
 ## Live Demo
-https://marvin-mutwil.developerakademie.net/A-Developer-Akademie-Projekte/poll-app/
+https://marvin-mutwil.developerakademie.net/angular-projects/poll-app/
 
 ## Preview
 
