@@ -22,6 +22,7 @@ export class SurveyView implements OnInit {
   answers = signal<any[]>([]);
   selectedAnswers = signal<Record<number, string[]>>({});
   results = signal<any[]>([]);
+  showSubmissionSuccess = signal(false);
 
   /**
    * Determines whether the survey has expired or been closed.
@@ -130,12 +131,12 @@ export class SurveyView implements OnInit {
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
       this.hasSubmittedVote.set(true);
+      this.showSubmissionSuccess.set(true);
       await this.loadSurveyResults();
     } catch (error) {
       console.error('Error submitting survey:', error);
     } finally {
       this.isSubmitting.set(false);
-      setTimeout(() => {this.router.navigate(['/']);}, 3000);
     }
   }
 
