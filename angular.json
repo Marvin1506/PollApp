@@ -21,7 +21,7 @@
           "builder": "@angular/build:application",
           "options": {
              "outputPath": {
-                "base": "dist",
+                "base": "dist/poll-app",
                 "browser": ""
               },
             "browser": "src/main.ts",
