@@ -1,7 +1,7 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /angular-projects/poll-app
+    RewriteBase /angular-projects/
 
     # Keep existing files and directories accessible
     RewriteCond %{REQUEST_FILENAME} -f [OR]
