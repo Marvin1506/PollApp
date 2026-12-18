@@ -26,10 +26,10 @@ export class CreateSurvey {
   */
   constructor(private fb: FormBuilder, private supabaseService: Supabase, private router: Router){
     this.surveyForm = this.fb.group({
-      name: ["", [Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
+      name: ["", [Validators.required, Validators.maxLength(40), Validators.pattern(/\S/)]],
       endDate: [""],
       category: ["", Validators.required],
-      description:["", [Validators.maxLength(200), Validators.pattern(/\S/)]],
+      description:["", [Validators.maxLength(80), Validators.pattern(/\S/)]],
       questions: this.fb.array([]),
     });
     this.addQuestion();
@@ -77,11 +77,11 @@ export class CreateSurvey {
   */
   createQuestion(): FormGroup {
     return this.fb.group({
-      questionText: ["",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]],
+      questionText: ["",[Validators.required, Validators.maxLength(40), Validators.pattern(/\S/)]],
       allowMultipleAnswers: [false],
       answers: this.fb.array([
-        this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]),
-        this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]),
+        this.fb.control("",[Validators.required, Validators.maxLength(40), Validators.pattern(/\S/)]),
+        this.fb.control("",[Validators.required, Validators.maxLength(40), Validators.pattern(/\S/)]),
       ])
     });
   }
@@ -110,7 +110,7 @@ export class CreateSurvey {
     if (currentAnswersCount >= this.maxAnswers) {
       return;
     }
-    const newAnswer = this.fb.control("",[Validators.required, Validators.maxLength(100), Validators.pattern(/\S/)]);
+    const newAnswer = this.fb.control("",[Validators.required, Validators.maxLength(40), Validators.pattern(/\S/)]);
     answersArray.push(newAnswer);
   }
 
