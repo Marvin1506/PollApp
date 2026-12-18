@@ -75,6 +75,7 @@ export class SurveyView implements OnInit {
       try {
         const surveyData = await this.supabaseService.getSurveyById(id);
         this.survey.set(surveyData);
+        this.hasSubmittedVote.set(this.hasAlreadyVoted(id));
         await this.loadSurveyResults();
         const questionIds = surveyData.Questions.map((question: any) => question.id);
         const answerData = await this.supabaseService.getAnswersByQuestionIds(questionIds);
@@ -126,11 +127,20 @@ export class SurveyView implements OnInit {
   */
   async submitSurvey(): Promise<void> {
     if (!this.validateAnswers()) return;
+
+    this.isSubmitting.set(true);
+
     const selectedAnswers = this.selectedAnswers();
+
     const answersToInsert = Object.entries(selectedAnswers).flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
     try {
       await this.supabaseService.submitAnswers(answersToInsert);
+
+      const surveyId = this.survey()?.id;
+      if (surveyId) this.saveVotedSurvey(surveyId);
+
       this.hasSubmittedVote.set(true);
+      this.showResults = true;
       this.showSubmissionSuccess.set(true);
       await this.loadSurveyResults();
     } catch (error) {
@@ -221,4 +231,54 @@ export class SurveyView implements OnInit {
       };
     });
   });
+
+  /**
+   * Stores a unique ID for the current browser.
+  */
+  private visitorId = this.getOrCreateVisitorId();
+
+   /**
+   * Retrieves the existing visitor ID or creates a new one.
+   * @returns The unique visitor ID.
+   */
+  private getOrCreateVisitorId(): string {
+    let visitorId = localStorage.getItem('visitorId');
+
+    if (!visitorId) {
+      visitorId = crypto.randomUUID();
+      localStorage.setItem('visitorId', visitorId);
+    }
+
+    return visitorId;
+  }
+
+  /**
+   * Retrieves all survey IDs that have already been voted on.
+   * @returns An array of survey IDs.
+   */
+  private getVotedSurveys(): number[] {
+    return JSON.parse(localStorage.getItem('votedSurveys') || '[]');
+  }
+
+  /**
+   * Checks whether the current browser has already voted on a survey.
+   * @param surveyId The ID of the survey.
+   * @returns True if the survey has already been voted on.
+  */
+  private hasAlreadyVoted(surveyId: number): boolean {
+    return this.getVotedSurveys().includes(surveyId);
+  }
+
+  /**
+   * Saves a survey ID after a successful vote.
+   * @param surveyId The ID of the completed survey.
+  */
+  private saveVotedSurvey(surveyId: number): void {
+    const votedSurveys = this.getVotedSurveys();
+
+    if (!votedSurveys.includes(surveyId)) {
+      votedSurveys.push(surveyId);
+      localStorage.setItem('votedSurveys', JSON.stringify(votedSurveys));
+    }
+  }
 }

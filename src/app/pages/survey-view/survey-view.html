@@ -115,7 +115,7 @@
                         <img class="survey-view__see-results-img"src="./img/arrow_drop_down_results.png"[class.rotated]="!showResults">
                     </div>
                 }
-                @if (showResults || isPastSurvey()) {
+                @if (showResults || isPastSurvey() || hasSubmittedVote()) {
                     <div class="survey-view__result-div-flexbox-container">
                         <!-- This heading remains visible at all times. -->
                         <h1 class="survey-view__result-headline">
