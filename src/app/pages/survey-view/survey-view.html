@@ -152,8 +152,12 @@
         @if (showSubmissionSuccess()) {
             <div class="survey-view__success-overlay">
                 <div class="survey-view__success-modal">
-                    <p class="survey-view__success-text">Your vote has been <br> successfully submitted! Click the PollApp Logo to go back to the home site.</p>
-                    <button type="button" class="survey-view__success-close" (click)="showSubmissionSuccess.set(false)"> Close</button>
+                    <p class="survey-view__success-text">
+                        Your vote has been successfully submitted!
+                        Click Close to return to the homepage.
+                        You can view the results again anytime by revisiting this survey.
+                    </p>
+                    <button type="button" class="survey-view__success-close" (click)="showSubmissionSuccess.set(false)" routerLink=""> Close</button>
                 </div>
             </div>
         }
