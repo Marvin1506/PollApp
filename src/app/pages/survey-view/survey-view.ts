@@ -122,32 +122,49 @@ export class SurveyView implements OnInit {
   isSubmitting = signal(false);
 
   /**
-   * Collects the selected answers and submits them to Supabase.
-   * Reloads the survey results after successful submission.
+   * Validates and submits the selected survey answers.
   */
   async submitSurvey(): Promise<void> {
     if (!this.validateAnswers()) return;
 
     this.isSubmitting.set(true);
 
-    const selectedAnswers = this.selectedAnswers();
-
-    const answersToInsert = Object.entries(selectedAnswers).flatMap(([questionId, answers]) =>answers.map(answerText => ({question_id: Number(questionId),answer_text: answerText})));
     try {
-      await this.supabaseService.submitAnswers(answersToInsert);
-
-      const surveyId = this.survey()?.id;
-      if (surveyId) this.saveVotedSurvey(surveyId);
-
-      this.hasSubmittedVote.set(true);
-      this.showResults = true;
-      this.showSubmissionSuccess.set(true);
+      await this.insertSurveyAnswers();
+      this.markSurveyAsVoted();
       await this.loadSurveyResults();
     } catch (error) {
       console.error('Error submitting survey:', error);
     } finally {
       this.isSubmitting.set(false);
     }
+  }
+
+  /**
+   * Converts selected answers and saves them to Supabase.
+  */
+  private async insertSurveyAnswers(): Promise<void> {
+    const answers = this.selectedAnswers();
+    const answersToInsert = Object.entries(answers).flatMap(
+      ([questionId, values]) => values.map(answerText => ({
+        question_id: Number(questionId),
+        answer_text: answerText
+      }))
+    );
+
+    await this.supabaseService.submitAnswers(answersToInsert);
+  }
+
+  /**
+   * Updates the local vote status and displays the results.
+  */
+  private markSurveyAsVoted(): void {
+    const surveyId = this.survey()?.id;
+    if (surveyId) this.saveVotedSurvey(surveyId);
+
+    this.hasSubmittedVote.set(true);
+    this.showResults = true;
+    this.showSubmissionSuccess.set(true);
   }
 
   /** Controls the visibility of the submission validation message. */
@@ -169,27 +186,38 @@ export class SurveyView implements OnInit {
 
 
   /**
-   * Loads all submitted answers and calculates the answer count
-   * and percentage for each answer option of every question.
+   * Loads and calculates the results for the current survey.
   */
   async loadSurveyResults(): Promise<void> {
     const currentSurvey = this.survey();
     if (!currentSurvey) return;
 
-    const questionIds = currentSurvey.Questions.map((question: any) => question.id);
+    const questionIds = currentSurvey.Questions.map((q: any) => q.id);
     const answers = await this.supabaseService.getAnswersByQuestionIds(questionIds);
-    const calculatedResults = currentSurvey.Questions.map((question: any) => {
 
-      const questionAnswers = answers.filter((answer: any) => answer.question_id === question.id);
-      const totalAnswers = questionAnswers.length;
-      const options = question.AnswerOptions.map((option: any) => {
-        const count = questionAnswers.filter((answer: any) => answer.answer_text === option.option_text).length;
-        const percentage = totalAnswers > 0 ? Math.round((count / totalAnswers) * 100): 0;
-        return { answer_text: option.option_text, count, percentage};
-      });
-      return { question_id: question.id, question_text: question.question_text, totalAnswers, options};
+    this.results.set(
+      currentSurvey.Questions.map((question: any) =>
+        this.calculateQuestionResults(question, answers)
+      )
+    );
+  }
+
+  /**
+   * Calculates answer counts and percentages for one question.
+  */
+  private calculateQuestionResults(question: any, answers: any[]): any {
+    const questionAnswers = answers.filter(answer => answer.question_id === question.id);
+
+    const options = question.AnswerOptions.map((option: any) => {
+      const count = questionAnswers.filter(answer => answer.answer_text === option.option_text).length;
+      return {
+        answer_text: option.option_text,
+        count,
+        percentage: questionAnswers.length > 0? Math.round((count / questionAnswers.length) * 100): 0
+      };
     });
-    this.results.set(calculatedResults);
+
+    return {question_id: question.id,question_text: question.question_text,totalAnswers: questionAnswers.length,options};
   }
 
   showResults = true;
