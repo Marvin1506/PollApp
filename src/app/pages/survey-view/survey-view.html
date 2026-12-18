@@ -59,7 +59,7 @@
                                     </p>
                                     <!-- Displays the available answers and handles checkbox or radio button selection. -->
                                     @for (answer of question.AnswerOptions; track answer.id; let j = $index) {
-                                        <div class="survey-view__answer-div">
+                                        <label class="survey-view__answer-div" [for]="'question-' + question.id + '-answer-' + answer.id">
                                             <div class="survey-view__checkbox-flexbox">
                                                 <input [type]="question.allow_multiple_answers ? 'checkbox' : 'radio' "class="survey-view__answer-checkbox"
                                                     [id]="'question-' + question.id + '-answer-' + answer.id"
@@ -74,7 +74,7 @@
                                             </div>
                                             <h2 class="survey-view__answer-option-headline">{{ getAnswerLabel(j) }}.</h2>
                                             <span class="survey-view__answer-date">{{ answer.option_text }}</span>
-                                        </div>
+                                        </label>
                                     }
                                     @empty {
                                         <p class="survey-view__validation-error-question">No answer options available.</p>
@@ -89,9 +89,10 @@
                         <!-- Submits the selected answers. Separate buttons are provided for desktop and mobile layouts. -->
                         <div class="survey-view__complete-survey-button-div">
                             @if (showValidationError) {
-                                <p class="survey-view__validation-error">
-                                * Please answer every question before submitting.
-                                </p>
+                                <p class="survey-view__validation-error">* Please answer every question before submitting.</p>
+                            }
+                            @if (hasSubmittedVote()) {
+                                <p class="survey-view__already-voted-message">You have already voted in this survey.</p>
                             }
                             <button class="survey-view__complete-survey-button" (click)="submitSurvey()" [disabled]="isPastSurvey() || isSubmitting() || hasSubmittedVote()">Complete Survey</button>
                             <button class="survey-view__complete-survey-button-mobile" (click)="submitSurvey()" [disabled]="isPastSurvey() || isSubmitting() || hasSubmittedVote()">
@@ -115,7 +116,7 @@
                         <img class="survey-view__see-results-img"src="./img/arrow_drop_down_results.png"[class.rotated]="!showResults">
                     </div>
                 }
-                @if (showResults || isPastSurvey() || hasSubmittedVote()) {
+                @if (showResults || isPastSurvey() || hasSubmittedVote() || hasVotes()) {
                     <div class="survey-view__result-div-flexbox-container">
                         <!-- This heading remains visible at all times. -->
                         <h1 class="survey-view__result-headline">
@@ -123,7 +124,7 @@
                             <span class="survey-view__result-headline-highlight">LIVE</span>
                         </h1>
                         <!-- Shows results or the select answer info. -->
-                        @if (!isPastSurvey() && !hasAnySelectedAnswers() && !hasSubmittedVote()) {
+                        @if (!isPastSurvey() && !hasAnySelectedAnswers() && !hasSubmittedVote() && !hasVotes()) {
                             <h3 class="survey-view__result-sub-headline">
                                 Select an answer to see the live results.
                             </h3>

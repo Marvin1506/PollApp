@@ -314,6 +314,7 @@
     &__complete-survey-button-div{
         display: flex;
         justify-content: flex-end;
+        align-items: center;
         position: absolute;
         bottom: 40px;
         right: 40px;
@@ -445,6 +446,12 @@
         &:hover {
             background-color: #FFB770;
         }
+    }
+
+    &__already-voted-message{
+        @include mixins.mulish(14px, 700);
+        color: #35273A;
+        margin-right: 8px;
     }
 
     @keyframes successFlyIn {

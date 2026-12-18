@@ -17,12 +17,13 @@ import { DatePipe } from '@angular/common';
 */
 export class SurveyView implements OnInit {
 
-  // Signals storing the survey data, submitted answers, selected answers, and calculated results.
+  // Signals storing the survey data, submitted answers, selected answers, recieved votes and calculated results.
   survey = signal<any | null>(null);
   answers = signal<any[]>([]);
   selectedAnswers = signal<Record<number, string[]>>({});
   results = signal<any[]>([]);
   showSubmissionSuccess = signal(false);
+  hasVotes = signal(false);
 
   /**
    * Determines whether the survey has expired or been closed.
@@ -194,6 +195,7 @@ export class SurveyView implements OnInit {
 
     const questionIds = currentSurvey.Questions.map((q: any) => q.id);
     const answers = await this.supabaseService.getAnswersByQuestionIds(questionIds);
+    this.hasVotes.set(answers.length > 0);
 
     this.results.set(
       currentSurvey.Questions.map((question: any) =>
