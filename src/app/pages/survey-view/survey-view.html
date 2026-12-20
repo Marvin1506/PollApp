@@ -92,7 +92,7 @@
                                 <p class="survey-view__validation-error">* Please answer every question before submitting.</p>
                             }
                             @if (hasSubmittedVote()) {
-                                <p class="survey-view__already-voted-message">You have already voted in this survey.</p>
+                                <p class="survey-view__already-voted-message">You have already voted in this survey!</p>
                             }
                             <button class="survey-view__complete-survey-button" (click)="submitSurvey()" [disabled]="isPastSurvey() || isSubmitting() || hasSubmittedVote()">Complete Survey</button>
                             <button class="survey-view__complete-survey-button-mobile" (click)="submitSurvey()" [disabled]="isPastSurvey() || isSubmitting() || hasSubmittedVote()">
@@ -124,11 +124,10 @@
                             <span class="survey-view__result-headline-highlight">LIVE</span>
                         </h1>
                         <!-- Shows results or the select answer info. -->
-                        @if (!isPastSurvey() && !hasAnySelectedAnswers() && !hasSubmittedVote() && !hasVotes()) {
-                            <h3 class="survey-view__result-sub-headline">
-                                Select an answer to see the live results.
-                            </h3>
-                        } @else {
+                        @if (!hasVotes() && !hasAnySelectedAnswers()) {
+                                <h3 class="survey-view__no-answer-info-text">Results will be shown here after participants complete the survey.</h3>
+                                <h3 class="survey-view__no-answer-text">There are no answears yet.</h3>
+                            } @else {
                             @for (result of liveResults(); track result.question_id; let i = $index) {
                                 <div class="survey-view__result-solo-question-div">
                                     <div class="survey-view__results-div">
