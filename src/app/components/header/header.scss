@@ -101,8 +101,8 @@
         top: 0px;
         left: 0px;
         position: absolute;
-        width: 420px;
-        height: 420px;
+        width: 410px;
+        height: 410px;
         transition: 300ms;
     }
 
@@ -110,8 +110,8 @@
         top: 0px;
         left: 0px;
         position: absolute;
-        width: 420px;
-        height: 420px;
+        width: 410px;
+        height: 410px;
         opacity: 0;
         transition: 300ms;
     }
@@ -137,25 +137,25 @@
         }
         
         &__header-image{
-            width: 360px;
-            height: 360px;
+            width: 350px;
+            height: 350px;
         }
 
         &__header-image-hover{
-            width: 360px;
-            height: 360px;
+            width: 350px;
+            height: 350px;
         }
     }
 
     @media screen and (max-width: 1250px){
         &__header-image{
-            width: 310px;
-            height: 310px;
+            width: 300px;
+            height: 300px;
         }
 
         &__header-image-hover{
-            width: 310px;
-            height: 310px;
+            width: 300px;
+            height: 300px;
         }
     }
 
