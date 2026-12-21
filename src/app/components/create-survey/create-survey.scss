@@ -19,8 +19,23 @@ body{
         display: none;
     }
 
+    &__logo-survey-flexbox {
+        width: 100%;
+        min-width: 0;
+    }
+
+    form {
+        width: 100%;
+        padding-left: 10px;
+        padding-right: 10px;
+        box-sizing: border-box;
+    }
+
     &__survey-container{
-        width: 1166px;
+        width: 100%;
+        max-width: 1274px;
+        box-sizing: border-box;
+        margin-inline: auto;
         height: auto;
         min-height: 844px;
         gap: 48px;
@@ -96,7 +111,10 @@ body{
     }
 
     &__survey-template{
-        width: 1052px;
+        width: 100%;
+        max-width: 1116px;
+        box-sizing: border-box;
+        margin-inline: auto;
         min-height: 549px;
         height: auto;
         gap: 64px;
@@ -683,6 +701,7 @@ body{
         color: #e53935;
         margin-top: 0px;
         margin-bottom: 0px;
+        width: 190px;
     }
 
     @media screen and (max-width: 1200px) {
@@ -691,12 +710,16 @@ body{
 
         form {
             width: 100%;
+            padding-left: 0px;
+            padding-right: 0px;
+            box-sizing: unset;
         }
 
         &__logo-mobile{
             display: unset;
             margin-top: 48px;
             margin-bottom: 54px;
+            margin-left: 10px;
         }
 
         &__logo-survey-flexbox {
