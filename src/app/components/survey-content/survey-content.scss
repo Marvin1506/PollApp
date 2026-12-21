@@ -53,6 +53,10 @@
 
     &__ending-surveys-div{
         display: flex;
+        justify-content: center;
+        box-sizing: border-box;
+        padding-left: 5px;
+        padding-right: 5px;
     }
 
     &__surveys{
@@ -62,6 +66,7 @@
         padding: 40px 18px 0px 18px;
         border-radius: 0 80px 0 0;
         margin-right: 32px;
+        flex: 1;
 
         &:hover{
             cursor: pointer;
@@ -70,6 +75,10 @@
 
         &:hover .survey-content__deadline-batch{
             background-color: #FFB770;
+        }
+
+        &:nth-child(3) {
+            margin-right: 0;
         }
     }
 
@@ -339,6 +348,7 @@
             flex-direction: row;
             padding-left: 16px;
             scrollbar-width: none;
+            justify-content: unset;
         }
 
         &__surveys{
