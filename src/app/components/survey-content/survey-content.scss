@@ -348,16 +348,19 @@
             flex-direction: row;
             padding-left: 4px;
             justify-content: unset;
-            scrollbar-width: bold;
+            scrollbar-width: 10px;
             scrollbar-color: #BABABA;
+            cursor: pointer;
 
             &::-webkit-scrollbar {
-                height: 8px;
+                height: 10px;
+                cursor: pointer;
             }
 
             &::-webkit-scrollbar-thumb {
                 background-color: #BABABA;
                 border-radius: 10px;
+                cursor: pointer;
             }
         }
 
