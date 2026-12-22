@@ -347,8 +347,18 @@
             display: flex;
             flex-direction: row;
             padding-left: 4px;
-            scrollbar-width: none;
             justify-content: unset;
+            scrollbar-width: bold;
+            scrollbar-color: #BABABA;
+
+            &::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: #BABABA;
+                border-radius: 10px;
+            }
         }
 
         &__surveys{
